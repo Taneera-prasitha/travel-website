@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best places for visit - NEWS</title>
+
+     <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <video autoplay loop muted playsinline class="fullscreen-bg-video">
+        <source src="back.mp4" type="video/mp4">
+    </video>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">Ceylon<span>places</span></a>
+            
+            <div class="more" id="mre">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul id="Navigation">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="place.html">Places to visit</a></li>
+                <li><a href="details.html">Place details</a></li>
+                <li><a href="news.html" class="active">NEWS</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="placevisit">
+            <h2 class="title">Latest  <span>Travel News 📰</span></h2>
+            <div class="news-grid">
+                <div class="news-card" onclick="alert('Southern coastal expressway upgrades fully finalized!')">
+                    <span class="news-date">3 July 2026</span>
+                    <h3>International Influencer Tour Promotes Sri Lanka</h3>
+                    <p>The Sri Lanka Tourism Promotion Bureau (SLTPB) launched an international influencer familiarization tour from 6–17 July 2026. Well-known travel content creators are visiting popular destinations such as Ella, Sigiriya, Kandy, and Galle to showcase Sri Lanka's attractions to millions of people through social media. The initiative aims to increase international tourist arrivals and strengthen the country's global tourism image.</p>
+                </div>
+
+                <div class="news-card" onclick="alert('Yala national ecosystem preservation areas fully refreshed!')">
+                    <span class="news-date">24 June 2026</span>
+                    <h3>Sri Lanka Named the World's Top Trending Wellness Destination</h3>
+                    <p>Sri Lanka has been recognized as the World's Top Trending Wellness Destination for 2026 by BookRetreats.com. The country's peaceful beaches, lush forests, Ayurveda treatments, yoga retreats, and scenic landscapes have made it a leading destination for travelers seeking relaxation and wellness experiences. This recognition further strengthens Sri Lanka's reputation as a top travel destination.</p>
+                </div>
+
+                <div class="news-card" onclick="alert('Central hill railway schedules added for late evening mist journeys!')">
+                    <span class="news-date">18 June 2026</span>
+                    <h3>Sri Lanka Expands Tourism in South Korea</h3>
+                    <p>Sri Lanka recently strengthened its tourism promotion in South Korea by successfully organizing the Busan Mega Roadshow 2026. The event introduced Sri Lanka's cultural heritage, natural beauty, wildlife, and adventure tourism to the South Korean travel market. This campaign is expected to attract more visitors from South Korea and enhance tourism partnerships between the two countries.</p>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 CeylonVoyage | Discover Sri Lanka. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('mre').addEventListener('click', () => {
+            document.getElementById('Navigation').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

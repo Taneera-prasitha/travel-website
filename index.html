@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best places for visit - Home</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <video autoplay loop muted playsinline class="fullscreen-bg-video">
+        <source src="back.mp4" type="video/mp4">
+    </video>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">Ceylon<span>places</span></a>
+            
+            <div class="more" id="mre">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul id="Navigation">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="place.html">Places to visit</a></li>
+                <li><a href="details.html">Place details</a></li>
+                <li><a href="news.html">NEWS</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="placevisit">
+            <div class="first-page">
+                <div class="first-pra">
+                    <h1>Journey through the magical island of <span>Sri Lanka.</span></h1>
+                    <p>Sri Lanka is a beautiful island nation known for its stunning mix of beaches, mountains, wildlife, and ancient heritage. From golden coastlines and lush green tea plantations to misty rainforests and scenic waterfalls, every part of the country offers something unique for travelers. It is a place where nature and history come together in one unforgettable destination.The island is also rich in culture and traditions, with friendly people, colorful festivals, and delicious local cuisine. Visitors can explore ancient temples, enjoy wildlife safaris, or simply relax by the ocean. With its peaceful atmosphere and diverse experiences, Sri Lanka is a destination that leaves a lasting impression on every traveler.</p>
+                    <a href="place.html" class="find">Find a Place</a>
+                </div>
+                <div class="first-img">
+                    <video autoplay loop muted playsinline class="home-video">
+                        <source src="travel.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 CeylonVoyage | Discover Sri Lanka. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('mre').addEventListener('click', () => {
+            document.getElementById('Navigation').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

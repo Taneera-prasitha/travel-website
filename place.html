@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best places for visit - Places</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <video autoplay loop muted playsinline class="fullscreen-bg-video">
+        <source src="back.mp4" type="video/mp4">
+    </video>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">Ceylon<span>places</span></a>
+
+            <div class="more" id="mre">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul id="Navigation">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="place.html" class="active">Places to visit</a></li>
+                <li><a href="details.html">Place details</a></li>
+                <li><a href="news.html">NEWS</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="placevisit">
+            <div class="p-body">
+                <div class="p-header">
+                    <h2 class="title">Find your <span>favourite place. 🎒 🌴 ⛱️</span></h2>
+                </div>
+
+                <div class="selection-container">
+                    <label for="provinceDropdown">Choose Province:</label>
+                    <select id="provinceDropdown" class="province-select-btn" onchange="filterProvinces(this.value)">
+                        <option value="All">All Places</option>
+                        <option value="Uva">Uva Province</option>
+                        <option value="Central">Central Province</option>
+                        <option value="western">Western Province</option>
+                        <option value="southern">Southern Province</option>
+                        <option value="north_central">North Central Province</option>
+                        <option value="sabaragamuwa">Sabaragamuwa Province</option>
+                        <option value="eastern">Eastern Province</option>
+                        <option value="north_western">North Western Province</option>
+                        <option value="northern">Northern Province</option>
+                    </select>
+                </div>
+
+                <div class="p-grid">
+                    <div class="place-card" data-province="Uva" onclick="viewLocationDetails('ella')">
+                        <div class="p-thumbnail"><img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSB-uUpqn_P7AD0TCDra5jlh6lkE-dOGJ-9MJMGZGXQogVDdo1jaeoousQ&s=10"
+                                alt="Ella"></div>
+                        <div class="p-detail">
+                            <h3>Ella</h3>
+                            <p>Click here to read hill country highlights and write custom feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Uva" onclick="viewLocationDetails('ella rock')">
+                        <div class="p-thumbnail"><img
+                                src="https://www.srilankainstyle.com/storage/app/media/Experiences/Ella%20Rock%20Climb/Ella-Rock-Climb-slider-5.jpg"
+                                alt="Ella rock"></div>
+                        <div class="p-detail">
+                            <h3>Ella Rock</h3>
+                            <p>Click here to read Ella Rock hiking highlights and write custom feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Uva" onclick="viewLocationDetails('dunhinda')">
+                        <div class="p-thumbnail"><img
+                                src="https://www.visitella.com/img/places/dunhinda-falls/gallery/1/1.png"
+                                alt="Dunhida Waterfall"></div>
+                        <div class="p-detail">
+                            <h3>Dunhinda Waterfall</h3>
+                            <p>Click here to read Dunhinda Falls' misty jungle highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Uva" onclick="viewLocationDetails('queen')">
+                        <div class="p-thumbnail"><img
+                                src="https://pub-f7a28c35ba5748e194009fa242c0355b.r2.dev/submissions/jbe5mka77z9oqhg60q920djo.jpg"
+                                alt="Queen's Mountain"></div>
+                        <div class="p-detail">
+                            <h3>Queen's Mountain</h3>
+                            <p>Click here to read Queen's Mountain's epic camping highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Uva" onclick="viewLocationDetails('narangala')">
+                        <div class="p-thumbnail"><img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVDX0DMeG__Cs_JMMQx5hhP947JYs--5zFLd7Mn6WxoTK2PotA_Bc5RICO&s=10"
+                                alt="Narangala Mountain"></div>
+                        <div class="p-detail">
+                            <h3>Narangala Mountain</h3>
+                            <p>Click here to read Narangala Mountain's epic sunrise camping highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Uva" onclick="viewLocationDetails('wewassa')">
+                        <div class="p-thumbnail"><img
+                                src="https://lh3.googleusercontent.com/pw/AJFCJaUrWnnpuWsyDUHhEB1bRMSDUdVkc0xQqZC8ESiKXSum-TKcjGdMQsQLJCUzYCj3dbe0NKX_XVuKY5yCs0Pvz1bmlGN1rSFlN9-7_ACo862aARTRov3_w8ccllrHVTmwj0DghRzXAWuWjBWw-Zjf2mWq=w586-h730-s-no?authuser=0"
+                                alt="Wewassa Estate"></div>
+                        <div class="p-detail">
+                            <h3>Wewassa Estate</h3>
+                            <p>Click here to read Wewassa Estate's hidden peak highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Uva" onclick="viewLocationDetails('idalgashinna')">
+                        <div class="p-thumbnail"><img src="https://pbs.twimg.com/media/EHo0jlvWwAEH1Sg.jpg"
+                                alt="Idalgashinna"></div>
+                        <div class="p-detail">
+                            <h3>Idalgashinna</h3>
+                            <p>Click here to read Idalgashinna's misty railway hike highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Uva" onclick="viewLocationDetails('lipton')">
+                        <div class="p-thumbnail"><img
+                                src="https://thumbs.dreamstime.com/b/lipton-seat-view-point-sri-lanka-highland-tea-plantation-region-lipton-seat-view-point-sri-lanka-highland-tea-plantation-199978679.jpg"
+                                alt="Lipton Seat"></div>
+                        <div class="p-detail">
+                            <h3>Lipton Seat</h3>
+                            <p>Click here to read Lipton's Seat 'seven-province view' highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('rangiri')">
+                        <div class="p-thumbnail"><img
+                                src="https://tourism.cp.gov.lk/sites/default/files/2023-02/unnamed.jpg"
+                                alt="Rangiri dambulla cave temple"></div>
+                        <div class="p-detail">
+                            <h3>Rangiri Dambulla Cave Temple</h3>
+                            <p>Click here to read Rangiri Dambulla Cave Temple highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('ibbankatuwa')">
+                        <div class="p-thumbnail"><img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReZDeUqfLqEavcTl2AXj7upBlaxulaWGKBQjybQPS_kv1POtbUtQxGeMk&s=10"
+                                alt="Ibbankatuwa lake"></div>
+                        <div class="p-detail">
+                            <h3>Ibbankatuwa Lake</h3>
+                            <p>Click here to read Ibbankatuwa Lake sunset highlights and write custom feedback reviews.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('sigiriya')">
+                        <div class="p-thumbnail"><img
+                                src="https://www.kitesurfinglanka.com/wp-content/uploads/2023/07/dylan-shaw-smUAKwMT8XA-unsplash-1.jpg"
+                                alt="Sigiriya rock"></div>
+                        <div class="p-detail">
+                            <h3>Sigiriya Rock</h3>
+                            <p>Click here to read Sigiriya 'Eighth Wonder' highlights and write custom feedback reviews.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('temple')">
+                        <div class="p-thumbnail"><img
+                                src="https://sridaladamaligawa.lk/wp-content/uploads/2020/09/Octagan-Thumbnail-1.jpg"
+                                alt="Temple of the tooth"></div>
+                        <div class="p-detail">
+                            <h3>Temple of the Tooth</h3>
+                            <p>Click here to read Sri Dalada Maligawa cultural highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('horton')">
+                        <div class="p-thumbnail"><img
+                                src="https://www.attractionsinsrilanka.com/wp-content/uploads/2019/07/Horton-Plains-National-Park.jpg"
+                                alt="Horton Plains National Park"></div>
+                        <div class="p-detail">
+                            <h3>Horton Plains National Park</h3>
+                            <p>Click here to read Horton Plains' World's End trek highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('knuckles')">
+                        <div class="p-thumbnail"><img src="https://assets.reddottours.com/4462/1759298353_banner.jpg"
+                                alt="Knuckles Mountain Range"></div>
+                        <div class="p-detail">
+                            <h3>Knuckles Mountain Range</h3>
+                            <p>Click here to read Knuckles Range rugged trekking highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('riverston')">
+                        <div class="p-thumbnail"><img
+                                src="https://dayouting.lk/img_uploads/tourist-places/7976471661339221.jpg"
+                                alt="Riverston"></div>
+                        <div class="p-detail">
+                            <h3>Riverston</h3>
+                            <p>Click here to read Riverston's windy gap trekking highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('pitawala')">
+                        <div class="p-thumbnail"><img
+                                src="https://www.lanka-excursions-holidays.com/uploads/4/0/2/1/40216937/pitawala-patana-dscf1695-1200_orig.jpg"
+                                alt="Pitawala Pathana Mini World's End "></div>
+                        <div class="p-detail">
+                            <h3>Pitawala Pathana Mini World's End</h3>
+                            <p>Click here to read Mini World's End sheer cliff highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('sera')">
+                        <div class="p-thumbnail"><img
+                                src="https://thumbs.dreamstime.com/b/sera-ella-waterfall-sri-lanka-matale-district-405399216.jpg"
+                                alt="Sera Ella Waterfall"></div>
+                        <div class="p-detail">
+                            <h3>Sera Ella Waterfall</h3>
+                            <p>Click here to read Sera Ella's hidden cave highlights and write custom feedback reviews.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('hulangala')">
+                        <div class="p-thumbnail"><img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl6ajvVswkljYI_3F5pNcd48qPLYJsu30XVQ&s"
+                                alt="Hulangala Mini World's End "></div>
+                        <div class="p-detail">
+                            <h3>Hulangala Mini World's End</h3>
+                            <p>Click here to read Hulangala's windy cliffside highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('aluviharaya')">
+                        <div class="p-thumbnail"><img
+                                src="https://thumbs.dreamstime.com/b/aluvihara-rock-temple-matale-alu-viharaya-sacred-buddhist-temple-located-aluvihare-matale-district-sri-lanka-316066182.jpg"
+                                alt="Aluvihare Rock Temple"></div>
+                        <div class="p-detail">
+                            <h3>Aluvihare Rock Temple</h3>
+                            <p>Click here to read Aluvihare's ancient manuscript highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('one')">
+                        <div class="p-thumbnail"><img
+                                src="https://elkaduwaplantations.lk/wp-content/uploads/2023/01/FB_IMG_1674203616368.jpg"
+                                alt="One Tree Hills"></div>
+                        <div class="p-detail">
+                            <h3>One Tree Hills</h3>
+                            <p>Click here to read One Tree Hill sunrise hike highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('sembuwatta')">
+                        <div class="p-thumbnail"><img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMXLS_7XGWAJ-9kMcP4qhEj7fERp2b3hgyCg&s"
+                                alt="Sembuwatta Lake"></div>
+                        <div class="p-detail">
+                            <h3>Sembuwatta Lake</h3>
+                            <p>Click here to read Sembuwatta Lake zip-line and boating highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="Central" onclick="viewLocationDetails('ambuluwawa')">
+                        <div class="p-thumbnail"><img
+                                src="https://i0.wp.com/waywardwayfarer.com/wp-content/uploads/2024/07/Ambuluwawa-tower-sri-lanka.jpg?resize=800%2C533&ssl=1"
+                                alt=" Ambuluwawa Tower"></div>
+                        <div class="p-detail">
+                            <h3>Ambuluwawa Tower</h3>
+                            <p>Click here to read Ambuluwawa's spiral summit climb highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="western" onclick="viewLocationDetails('gangaramaya')">
+                        <div class="p-thumbnail"><img
+                                src="https://dustoftheworld.com/wp-content/uploads/TravelPics/2024_SriLanka/14_Colombo/srilanka-colombo-2024-0235.jpg"
+                                alt="Gangaramaya Temple"></div>
+                        <div class="p-detail">
+                            <h3>Gangaramaya Temple</h3>
+                            <p>Click here to read Gangaramaya's sacred relic and artifact highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="western" onclick="viewLocationDetails('bolgoda')">
+                        <div class="p-thumbnail"><img src="https://cdn.lakpura.com/images/LK94009097-02-E.JPG"
+                                alt="Bolgoda Lake"></div>
+                        <div class="p-detail">
+                            <h3>Bolgoda Lake</h3>
+                            <p>Click here to read Bolgoda Lake water sports and jet ski highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="western" onclick="viewLocationDetails('marsh')">
+                        <div class="p-thumbnail"><img src="https://bit.ly/3Pvi4QL" alt="Muthurajawela Marsh"></div>
+                        <div class="p-detail">
+                            <h3>Muthurajawela Marsh</h3>
+                            <p>Click here to read Muthurajawela mangrove boat safari highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="western" onclick="viewLocationDetails('mount_lavinia')">
+                        <div class="p-thumbnail"><img
+                                src="https://www.attractionsinsrilanka.com/wp-content/uploads/2019/08/Mount-Lavinia-Beach.jpg"
+                                alt="Mount Lavinia Beach"></div>
+                        <div class="p-detail">
+                            <h3>Mount Lavinia Beach</h3>
+                            <p>Click here to read Mount Lavinia golden sands highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="western" onclick="viewLocationDetails('beira_lake')">
+                        <div class="p-thumbnail"><img
+                                src="https://c8.alamy.com/comp/JTMCP5/the-shopping-and-entertainment-district-of-colombo-located-on-bank-JTMCP5.jpg"
+                                alt="Beira Lake"></div>
+                        <div class="p-detail">
+                            <h3>Beira Lake</h3>
+                            <p>Click here to read Beira Lake urban oasis highlights and write custom feedback reviews.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="western" onclick="viewLocationDetails('beddagana_wetland')">
+                        <div class="p-thumbnail"><img
+                                src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/79/9b/28/caption.jpg?w=1200&h=-1&s=1"
+                                alt="Beddagana Wetland Park"></div>
+                        <div class="p-detail">
+                            <h3>Beddagana Wetland Park</h3>
+                            <p>Click here to read Beddagana sanctuary walking trails highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="southern" onclick="viewLocationDetails('mirissa_beach')">
+                        <div class="p-thumbnail"><img
+                                src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/96/58/df/plaz-z-jizniho-vybezku.jpg?w=900&h=500&s=1"
+                                alt="Mirissa Beach"></div>
+                        <div class="p-detail">
+                            <h3>Mirissa Beach</h3>
+                            <p>Click here to read Mirissa whale watching and sunset highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="southern" onclick="viewLocationDetails('galle_fort')">
+                        <div class="p-thumbnail"><img
+                                src="https://do6raq9h04ex.cloudfront.net/sites/8/2021/07/galle-fort-1050x700-1.jpg"
+                                alt="Galle Fort"></div>
+                        <div class="p-detail">
+                            <h3>Galle Fort</h3>
+                            <p>Click here to read Galle Fort colonial heritage walks highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="southern" onclick="viewLocationDetails('hiriketiya_beach')">
+                        <div class="p-thumbnail"><img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJtYRW7pev6KkbTnaiETuOlKAXjHPm4vNxxg&s"
+                                alt="Hiriketiya Beach"></div>
+                        <div class="p-detail">
+                            <h3>Hiriketiya Beach</h3>
+                            <p>Click here to read Hiriketiya surf bay highlights and write custom feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="southern" onclick="viewLocationDetails('sinharaja_forest')">
+                        <div class="p-thumbnail"><img
+                                src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/0a/75/63/b6.jpg"
+                                alt="Sinharaja Forest Reserve"></div>
+                        <div class="p-detail">
+                            <h3>Sinharaja Forest Reserve</h3>
+                            <p>Click here to read Sinharaja endemic rainforest trekking highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="southern"
+                        onclick="viewLocationDetails('mulkirigala_temple')">
+                        <div class="p-thumbnail"><img
+                                src="https://www.honeymoonguidesrilanka.com/wp-content/uploads/2024/11/Mulkirigala-Cave-Temple-1200x630-1.jpg"
+                                alt="Mulkirigala Rock Temple"></div>
+                        <div class="p-detail">
+                            <h3>Mulkirigala Rock Temple</h3>
+                            <p>Click here to read Mulkirigala ancient cave murals highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="southern" onclick="viewLocationDetails('silent_beach')">
+                        <div class="p-thumbnail"><img
+                                src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/23/2e/a6/a2/der-silent-beach-in-unakuruwa.jpg?w=900&h=500&s=1"
+                                alt="Tangalle Silent Beach"></div>
+                        <div class="p-detail">
+                            <h3>Tangalle Silent Beach</h3>
+                            <p>Click here to read Tangalle secluded paradise highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="north_central" onclick="viewLocationDetails('mihintale')">
+                        <div class="p-thumbnail"><img src="https://cdn.lakpura.com/images/LK94009792-01-E.JPG"
+                                alt="Mihintale"></div>
+                        <div class="p-detail">
+                            <h3>Mihintale</h3>
+                            <p>Click here to read Mihintale sacred mountain peaks highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="north_central"
+                        onclick="viewLocationDetails('wilpattu_national_park')">
+                        <div class="p-thumbnail"><img
+                                src="https://travelrebels.com/wp-content/uploads/2024/03/Wilpattu-National-Park-hele-of-halve-dag-safari.jpg"
+                                alt="Wilpattu National Park"></div>
+                        <div class="p-detail">
+                            <h3>Wilpattu National Park</h3>
+                            <p>Click here to read Wilpattu leopard safari lakes highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="north_central" onclick="viewLocationDetails('kala_wewa')">
+                        <div class="p-thumbnail"><img
+                                src="https://www.themiracleisland.com/images/sri-lanka-guide/sri-lanka-wildlife/kalawewa.jpg"
+                                alt="Kala Wewa"></div>
+                        <div class="p-detail">
+                            <h3>Kala Wewa</h3>
+                            <p>Click here to read Kala Wewa ancient reservoir cascades highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="north_central"
+                        onclick="viewLocationDetails('ritigala_forest')">
+                        <div class="p-thumbnail"><img
+                                src="https://applevacation.sgp1.cdn.digitaloceanspaces.com/apple-vacations/itineraries/package/cover/1780035184185-91897789-665622890864080-2934839968985513984-o-1.webp"
+                                alt="Ritigala Forest Monastery"></div>
+                        <div class="p-detail">
+                            <h3>Ritigala Forest Monastery</h3>
+                            <p>Click here to read Ritigala mystical jungle ruins highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="north_central"
+                        onclick="viewLocationDetails('avukana_buddha')">
+                        <div class="p-thumbnail"><img
+                                src="https://lakpura.com/cdn/shop/files/LK71002D81-05-E.jpg?v=1731064679&width=1445"
+                                alt="Avukana Buddha Statue"></div>
+                        <div class="p-detail">
+                            <h3>Avukana Buddha Statue</h3>
+                            <p>Click here to read Avukana stone sculpture marvels highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="north_central"
+                        onclick="viewLocationDetails('jaya_sri_maha_bodhi')">
+                        <div class="p-thumbnail"><img
+                                src="https://www.shutterstock.com/shutterstock/photos/1595974219/display_1500/stock-photo-jaya-sri-maha-bodhi-the-oldest-living-human-planted-tree-in-the-world-with-a-known-planting-date-in-1595974219.jpg"
+                                alt="Jaya Sri Maha Bodhi"></div>
+                        <div class="p-detail">
+                            <h3>Jaya Sri Maha Bodhi</h3>
+                            <p>Click here to read Jaya Sri Maha Bodhi sacred tree devotion highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="north_central"
+                        onclick="viewLocationDetails('sathmahal_prasadaya')">
+                        <div class="p-thumbnail"><img
+                                src="https://c8.alamy.com/comp/KWYG5R/sathmahal-or-satmahal-prasadaya-is-a-seven-storied-palace-in-the-ancient-KWYG5R.jpg"
+                                alt="Sathmahal Prasadaya"></div>
+                        <div class="p-detail">
+                            <h3>Sathmahal Prasadaya</h3>
+                            <p>Click here to read Sathmahal Prasadaya stepped pyramid mysteries and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="sabaragamuwa" onclick="viewLocationDetails('adams_peak')">
+                        <div class="p-thumbnail"><img
+                                src="https://lakpura.com/cdn/shop/products/LK74630200-02-E-1280-720.jpg?v=1626099286"
+                                alt="Adam's Peak"></div>
+                        <div class="p-detail">
+                            <h3>Adam's Peak</h3>
+                            <p>Click here to read Adam's Peak sacred night pilgrimage highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="sabaragamuwa" onclick="viewLocationDetails('bopath_ella')">
+                        <div class="p-thumbnail"><img
+                                src="https://lankatraveldirectory.com/wp-content/uploads/2018/03/2096_Bopath-Ella-Waterfall-Kuruwita-1.jpg"
+                                alt="Bopath Ella"></div>
+                        <div class="p-detail">
+                            <h3>Bopath Ella</h3>
+                            <p>Click here to read Bopath Ella sacred leaf cascade highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="sabaragamuwa" onclick="viewLocationDetails('kitulgala')">
+                        <div class="p-thumbnail"><img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxB4NKQRylZ3GCXmQEqWk8-qxXGK89cvfF_Q&s"
+                                alt="Kitulgala"></div>
+                        <div class="p-detail">
+                            <h3>Kitulgala</h3>
+                            <p>Click here to read Kitulgala white water rafting adventure highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="sabaragamuwa" onclick="viewLocationDetails('belilena_cave')">
+                        <div class="p-thumbnail"><img
+                                src="https://www.lanka-excursions-holidays.com/uploads/4/0/2/1/40216937/belilena-dsc-0028-1200_orig.jpg"
+                                alt="Belilena Cave"></div>
+                        <div class="p-detail">
+                            <h3>Belilena Cave</h3>
+                            <p>Click here to read Belilena prehistoric archaeological treasures highlights and write
+                                custom feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="sabaragamuwa"
+                        onclick="viewLocationDetails('pinnawala_orphanage')">
+                        <div class="p-thumbnail"><img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC-Xplkm0mP4f-FMO64nc6TxzFiDQszeuJ3w&s"
+                                alt="Pinnawala Elephant Orphanage"></div>
+                        <div class="p-detail">
+                            <h3>Pinnawala Elephant Orphanage</h3>
+                            <p>Click here to read Pinnawala elephant river bath highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="sabaragamuwa"
+                        onclick="viewLocationDetails('udawalawe_national_park')">
+                        <div class="p-thumbnail"><img
+                                src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/60/97/47/caption.jpg?w=800&h=800&s=1"
+                                alt="Udawalawe National Park"></div>
+                        <div class="p-detail">
+                            <h3>Udawalawe National Park</h3>
+                            <p>Click here to read Udawalawe wild elephant safari highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="eastern" onclick="viewLocationDetails('nilaveli_beach')">
+                        <div class="p-thumbnail"><img
+                                src="https://dayouting.lk/img_uploads/tourist-places/4821481675879721.jpg"
+                                alt="Nilaveli Beach"></div>
+                        <div class="p-detail">
+                            <h3>Nilaveli Beach</h3>
+                            <p>Click here to read Nilaveli golden sands and coastal tranquility highlights and write
+                                custom feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="eastern" onclick="viewLocationDetails('pigeon_island')">
+                        <div class="p-thumbnail"><img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBKzu9AIKZzVu28CR4HPT3h0EDRsc4eyR4uQ&s"
+                                alt="Pigeon Island National Park"></div>
+                        <div class="p-detail">
+                            <h3>Pigeon Island National Park</h3>
+                            <p>Click here to read Pigeon Island marine sanctuary snorkeling highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="eastern" onclick="viewLocationDetails('arugam_bay')">
+                        <div class="p-thumbnail"><img
+                                src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/f8/5f/0f/beach.jpg?w=1200&h=-1&s=1"
+                                alt="Arugam Bay"></div>
+                        <div class="p-detail">
+                            <h3>Arugam Bay</h3>
+                            <p>Click here to read Arugam Bay international surf breaks highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="eastern" onclick="viewLocationDetails('koneswaram_temple')">
+                        <div class="p-thumbnail"><img
+                                src="https://nexttravelsrilanka.com/wp-content/uploads/2023/02/Koneswaram-Hindu-Temple.jpg"
+                                alt="Koneswaram Temple"></div>
+                        <div class="p-detail">
+                            <h3>Koneswaram Temple</h3>
+                            <p>Click here to read Koneswaram cliffside sacred shrine highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="eastern" onclick="viewLocationDetails('pasikudah_beach')">
+                        <div class="p-thumbnail"><img
+                                src="https://www.lovesrilanka.org/wp-content/uploads/2020/04/Pasikuda-Bay-1920.jpg"
+                                alt="Pasikudah Beach"></div>
+                        <div class="p-detail">
+                            <h3>Pasikudah Beach</h3>
+                            <p>Click here to read Pasikudah shallow bay walk highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="eastern"
+                        onclick="viewLocationDetails('lahugala_national_park')">
+                        <div class="p-thumbnail"><img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqej_iC9jkv943ssRuYIVatNi-viznjLllbQ&s"
+                                alt="Lahugala National Park"></div>
+                        <div class="p-detail">
+                            <h3>Lahugala National Park</h3>
+                            <p>Click here to read Lahugala elephant wetland gatherings highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="north_western" onclick="viewLocationDetails('kalpitiya')">
+                        <div class="p-thumbnail"><img
+                                src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/23/d9/ca/nearly-1600-km-os-beaches.jpg?w=1000&h=-1&s=1"
+                                alt="Kalpitiya"></div>
+                        <div class="p-detail">
+                            <h3>Kalpitiya</h3>
+                            <p>Click here to read Kalpitiya dolphin watching and kitesurfing highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="north_western"
+                        onclick="viewLocationDetails('wilpattu_southern')">
+                        <div class="p-thumbnail"><img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE3bibICjfJuzq7Grc2wbnf7m9eH2I2QNj-w&s"
+                                alt="Wilpattu National Park (Southern Entrance)"></div>
+                        <div class="p-detail">
+                            <h3>Wilpattu National Park</h3>
+                            <p>Click here to read Wilpattu Eluwankulama gateway highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="north_western"
+                        onclick="viewLocationDetails('munneswaram_temple')">
+                        <div class="p-thumbnail"><img src="https://i.ytimg.com/vi/jnaCiKiARws/maxresdefault.jpg"
+                                alt="Munneswaram Temple"></div>
+                        <div class="p-detail">
+                            <h3>Munneswaram Temple</h3>
+                            <p>Click here to read Munneswaram ancient legacy highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="north_western"
+                        onclick="viewLocationDetails('yapahuwa_fortress')">
+                        <div class="p-thumbnail"><img
+                                src="https://st3.depositphotos.com/4205271/15008/i/1600/depositphotos_150085056-stock-photo-yapahuwa-fortress-capitals-of-medieval.jpg"
+                                alt="Yapahuwa Rock Fortress"></div>
+                        <div class="p-detail">
+                            <h3>Yapahuwa Rock Fortress</h3>
+                            <p>Click here to read Yapahuwa monumental stone stairways highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="north_western"
+                        onclick="viewLocationDetails('anawilundawa_sanctuary')">
+                        <div class="p-thumbnail"><img
+                                src="https://lakpura.lk/cdn/shop/products/LK75150100-02-E-1280-720.jpg?v=1620986161&width=1445"
+                                alt="Anawilundawa Bird Sanctuary"></div>
+                        <div class="p-detail">
+                            <h3>Anawilundawa Bird Sanctuary</h3>
+                            <p>Click here to read Anawilundawa wetland ecosystems highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="north_western" onclick="viewLocationDetails('bar_reef')">
+                        <div class="p-thumbnail"><img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbYnui1BAQbwYh4hdfqNudeSLBkN1w1_CZAg&s"
+                                alt="Bar Reef Marine Sanctuary"></div>
+                        <div class="p-detail">
+                            <h3>Bar Reef Marine Sanctuary</h3>
+                            <p>Click here to read Bar Reef underwater coral marvels highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="northern" onclick="viewLocationDetails('casuarina_beach')">
+                        <div class="p-thumbnail"><img
+                                src="https://i0.wp.com/thelandofwanderlust.com/wp-content/uploads/2025/10/Casuarina-Beach-Jaffna.jpeg"
+                                alt="Casuarina Beach"></div>
+                        <div class="p-detail">
+                            <h3>Casuarina Beach</h3>
+                            <p>Click here to read Casuarina shallow white sands highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="northern" onclick="viewLocationDetails('nallur_temple')">
+                        <div class="p-thumbnail"><img
+                                src="https://upload.wikimedia.org/wikipedia/commons/6/61/Nallur_Kandasamy_front_entrance.jpg"
+                                alt="Nallur Kandaswamy Temple"></div>
+                        <div class="p-detail">
+                            <h3>Nallur Kandaswamy Temple</h3>
+                            <p>Click here to read Nallur golden gopuram sacred legacy highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="northern" onclick="viewLocationDetails('nagadeepa_vihara')">
+                        <div class="p-thumbnail"><img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtUCnYSw-vlTRhW_UrULMM5N9yxQ7zdP7APg&s"
+                                alt="Nagadeepa Purana Vihara"></div>
+                        <div class="p-detail">
+                            <h3>Nagadeepa Purana Vihara</h3>
+                            <p>Click here to read Nagadeepa historic island stupa highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="northern" onclick="viewLocationDetails('delft_island')">
+                        <div class="p-thumbnail"><img
+                                src="https://www.srilankainstyle.com/storage/app/media/Experiences/A%20visit%20to%20Delft%20Island/A-visit-to-Delft-Island-slider-5.jpg"
+                                alt="Delft Island"></div>
+                        <div class="p-detail">
+                            <h3>Delft Island</h3>
+                            <p>Click here to read Delft coral walls and wild horses highlights and write custom feedback
+                                reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="northern"
+                        onclick="viewLocationDetails('keerimalai_springs')">
+                        <div class="p-thumbnail"><img
+                                src="https://jaffnasuthan.com/wp-content/uploads/2024/03/wp-17111004999796634766033885657052.jpg"
+                                alt="Keerimalai Springs"></div>
+                        <div class="p-detail">
+                            <h3>Keerimalai Springs</h3>
+                            <p>Click here to read Keerimalai therapeutic ocean springs highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="place-card" data-province="northern" onclick="viewLocationDetails('point_pedro')">
+                        <div class="p-thumbnail"><img
+                                src="https://www.sesathatravel.com.au/wp-content/uploads/2025/04/point-pedro-Sri-Lanka.webp"
+                                alt="Point Pedro"></div>
+                        <div class="p-detail">
+                            <h3>Point Pedro</h3>
+                            <p>Click here to read Point Pedro northernmost edge landmarks highlights and write custom
+                                feedback reviews.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 CeylonVoyage | Discover Sri Lanka. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('mre').addEventListener('click', () => {
+            document.getElementById('Navigation').classList.toggle('active');
+        });
+
+        function filterProvinces(selectedProvince) {
+            const cards = document.querySelectorAll('.place-card');
+            cards.forEach(card => {
+                const cardProvince = card.getAttribute('data-province');
+                if (selectedProvince === "All" || cardProvince === selectedProvince) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        function viewLocationDetails(placeId) {
+            window.location.href = `details.html?place=${placeId}`;
+        }
+    </script>
+</body>
+
+</html>

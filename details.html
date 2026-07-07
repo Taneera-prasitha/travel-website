@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best places for visit - Place Details</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <video autoplay loop muted playsinline class="fullscreen-bg-video">
+        <source src="back.mp4" type="video/mp4">
+    </video>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">Ceylon<span>places</span></a>
+
+            <div class="more" id="mre">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul id="Navigation">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="place.html">Places to visit</a></li>
+                <li><a href="details.html" class="active">Place details</a></li>
+                <li><a href="news.html">NEWS</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="placevisit">
+
+            <div id="dynamicDetailsCardSlot">
+            </div>
+
+            <div class="Feedback">
+                <div class="form-card">
+                    <div class="input-group">
+                        <label>Post Traveler Feedback</label>
+                        <input type="text" placeholder="Your Explorer Name..." class="form-field"
+                            id="feedbackAuthorField">
+                    </div>
+                    <div class="input-group">
+                        <label>Your Rating Score</label>
+                        <div class="star-rating-input" id="starInputRow">
+                            <span data-score="1">★</span>
+                            <span data-score="2">★</span>
+                            <span data-score="3">★</span>
+                            <span data-score="4">★</span>
+                            <span data-score="5">★</span>
+                        </div>
+                        <input type="hidden" id="formScoreStore" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label>Traveler Review Description</label>
+                        <textarea rows="5" placeholder="Share your experience details here..." class="form-field"
+                            id="feedbackTextField"></textarea>
+                    </div>
+                    <button class="find" style="width: 100%;" onclick="submitTravelerReview()">Post Community
+                        Review</button>
+                </div>
+
+                <div class="feedback-display-pane">
+                    <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Community Reviews for <span
+                            id="feedbackTitleTarget" style="color: var(--main);">...</span></h3>
+                    <div class="reviews" id="reviewsContainerUl"></div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 CeylonVoyage | Discover Sri Lanka. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('mre').addEventListener('click', () => {
+            document.getElementById('Navigation').classList.toggle('active');
+        });
+
+        const destinationDatabase = {
+            "ella": {
+                title: "Ella Hill Country Paradise",
+                geo: "Badulla District, Uva Province",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSB-uUpqn_P7AD0TCDra5jlh6lkE-dOGJ-9MJMGZGXQogVDdo1jaeoousQ&s=10",
+                mapUrl: "https://maps.app.goo.gl/SEkMkhqi9TdYhvcC6",
+                description: "Ella is a world-famous hillside town nestled deep within Sri Lanka’s misty central highlands. Renowned for its breathtaking mountain passes, cascading waterfalls, and rolling emerald tea plantations, it has evolved into a vibrant hub for backpackers and nature lovers alike.Beyond its dramatic geography, Ella perfectly blends adventure with a relaxed, bohemian lifestyle. It serves as the ultimate basecamp for world-class hiking trails, iconic colonial-era engineering marvels, and a thriving culinary scene, making it an indispensable stop on any Sri Lankan itinerary.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "5–6 km north of Badulla town."
+            },
+
+            "ella rock": {
+                title: "Ella Rock Mountain Trek",
+                geo: "Badulla District, Uva Province",
+                image: "https://www.srilankainstyle.com/storage/app/media/Experiences/Ella%20Rock%20Climb/Ella-Rock-Climb-slider-5.jpg",
+                mapUrl: "https://maps.app.goo.gl/gDS2X2HwEdvSuo6GA",
+                description: "Ella Rock is a majestic, towering cliff-side peak that dominates the skyline of Ella village in Sri Lanka’s central highlands. Rising dramatically out of the valley, it is famous for being one of the country's premier half-day trekking adventures, drawing outdoor enthusiasts, photographers, and nature lovers from all over the world. The journey to the summit is as celebrated as the view itself. It offers a diverse and immersive journey through the heart of Ella's rural landscapes, taking hikers through active railway lines, local villages, sweeping tea fields, and thick forests. At the top, hikers are rewarded with a jaw-dropping, 360-degree panoramic vista overlooking the iconic Ella Gap, Little Adam's Peak, and the vast southern plains stretching into the horizon.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "18 km north of Badulla town."
+            },
+
+            "dunhinda": {
+                title: "Dunhinda Misting Falls",
+                geo: "Badulla District, Uva Province",
+                image: "https://www.visitella.com/img/places/dunhinda-falls/gallery/1/1.png",
+                mapUrl: "https://maps.app.goo.gl/hnFnVwqbfbEYtiyU7",
+                description: "Dunhinda Falls is widely celebrated as one of the most beautiful and powerful waterfalls in Sri Lanka. Cascading from a height of approximately 64 meters (210 feet), it is famously named after the dense, smoky mist that continuously blankets its base (Dun in Sinhala translates to mist or smoke). Also nicknamed the Bridal Falls because its shape resembles a flowing bridal veil, it plunges violently into a deep natural pool surrounded by the wild, rocky terrain of the Dunhinda Adaviya forest. The site is highly revered not only for its striking natural beauty but also for its rich local folklore, making it an iconic destination for travelers exploring Sri Lanka's central wilderness.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "5–6 km north of Badulla town."
+            },
+
+            "queen": {
+                title: "Queen's Mountain Wilderness",
+                geo: "Badulla District, Uva Province",
+                image: "https://pub-f7a28c35ba5748e194009fa242c0355b.r2.dev/submissions/jbe5mka77z9oqhg60q920djo.jpg",
+                mapUrl: "https://maps.app.goo.gl/VEegEiid7c1Lb92b8",
+                description: "Tucked away in the quiet highlands of the Badulla District near Madulsima, Queen’s Mountain (also known as Roberiya Peak) stands as an untouched, emerald sanctuary for off-grid travelers. Perched roughly 1,358 meters above sea level, the entire summit breaks away from traditional rocky peaks, unfolding instead into a breathtaking expanse of endless, windswept green grasslands that roll seamlessly into neighboring mountain ridges. At daybreak, the peak offers front-row seats to a legendary sea of clouds, where a thick blanket of white mist floods the surrounding valleys like an ocean beneath the rising sun. Offering sweeping 360-degree panoramas of distant tea plantations and deep mountain passes, this pristine, isolated landscape has fast become a prized destination for campers and hikers looking to trade bustling tourist trails for a quiet night under the stars.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "35–40 km northeast of Badulla town."
+            },
+
+            "narangala": {
+                title: "Narangala Golden Peak",
+                geo: "Badulla District, Uva Province",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVDX0DMeG__Cs_JMMQx5hhP947JYs--5zFLd7Mn6WxoTK2PotA_Bc5RICO&s=10",
+                mapUrl: "https://maps.google.com/?q=Narangala+Mountain",
+                description: "Rising dramatically above the mist-laden valleys of the Badulla District, this iconic highland summit stands proudly as the second-highest peak in Sri Lanka's Uva Province. Reaching a towering elevation of 1,527 meters, Narangala is instantly recognizable by its unique, dual-structured crest—where a sharp, triangular peak stands in stark contrast next to a flat, rectangular plateau.The mountain’s vast, windswept slopes are blanketed in vibrant golden-yellow mana grass that shimmers brilliantly under the tropical sun, earning it the affectionate local Tamil moniker Thanga Malai (Golden Mountain). Because it is positioned over a major geographical wind gap, its breezy, knife-edge ridges offer trekkers an exhilarating walk with breathtaking 360-degree views of the Mahaweli plains, Kehelgamuwa valley, and endless rows of distant tea estates. Today, it remains a legendary haven for night campers looking to pitch their tents on open slopes and wake up to a spectacular, uninterrupted sunrise above the clouds.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "25 km northwest of Badulla town (via Hali-Ela and Kandegedara)."
+            },
+
+            "wewassa": {
+                title: "Wewassa Estate Hidden Ranges",
+                geo: "Tea Plantation Country",
+                image: "https://lh3.googleusercontent.com/pw/AJFCJaUrWnnpuWsyDUHhEB1bRMSDUdVkc0xQqZC8ESiKXSum-TKcjGdMQsQLJCUzYCj3dbe0NKX_XVuKY5yCs0Pvz1bmlGN1rSFlN9-7_ACo862aARTRov3_w8ccllrHVTmwj0DghRzXAWuWjBWw-Zjf2mWq=w586-h730-s-no?authuser=0",
+                mapUrl: "https://maps.app.goo.gl/gUfs9hVDh8PxF7Gu7",
+                description: "Cascading gracefully along the roadside of the Badulla-Passara highway, this hidden aquatic gem stands as a quiet yet captivating spectacle within Sri Lanka's Uva Province. Tumbling from a height of approximately 22 meters (72 feet), **Wewessa Ella** is fed by a tranquil tributary of the Bathulu Oya, coming alive in full, roaring force during the regional rainy seasons. The waterfall is uniquely intimate, safely tucked just away from the bustling main road at the 5th milepost, making it a perfect, serene stopover for travelers exploring the winding mountain pathways of Badulla. Surrounded by pockets of lush highland forest and the historic, rolling green tea fields of the Wewesse Estate, its cooling mist and gentle natural pool offer an untouched, seasonal beauty that makes it a highly rewarding discovery for anyone seeking a refreshing escape.",
+                estimatedCost: "1,000 - 2,000 per person",
+                transportType: "8–9 km (located right near the 5th milepost on the Badulla-Passara road)."
+            },
+
+            "idalgashinna": {
+                title: "Idalgashinna Misty Rail Pass",
+                geo: "Haputale Range, Uva Province",
+                image: "https://pbs.twimg.com/media/EHo0jlvWwAEH1Sg.jpg",
+                mapUrl: "https://maps.google.com/?q=Idalgashinna+Station",
+                description: "Perched precariously at a breathtaking altitude of 1,615 meters within the Haputale-Namunukula mountain range, this narrow ridge stands as one of the most structurally unique and climate-split destinations in Sri Lanka's central highlands. **Idalgashinna** is built upon a razor-thin geographical pass that drops sharply into deep valleys on both sides, creating a rare microclimate phenomenon where the northern slopes can be bathed in brilliant sunshine while the southern cliffs are simultaneously swallowed by a thick, fast-rolling mist. This ridge features a famous colonial-era railway station constructed in 1893 that splits the island's major watersheds; remarkably, rain falling on one side of its roof flows directly into the Mahaweli River, while rain hitting the opposite side feeds the Walawe River. Ringed by sweeping pine forests, wild eucalyptus groves, and the historic tea fields of the Idalgashinna Estate, this misty sanctuary serves as the gateway to an legendary 14-tunnel railway trek, offering hikers and campers panoramic vistas that, on exceptionally clear mornings, stretch all the way across the southern plains to the distant ocean.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "45 km southwest of Badulla town."
+            },
+
+            "lipton": {
+                title: "Lipton's Lookout Peak",
+                geo: "Haputale, Uva Province",
+                image: "https://thumbs.dreamstime.com/b/lipton-seat-view-point-sri-lanka-highland-tea-plantation-region-lipton-seat-view-point-sri-lanka-highland-tea-plantation-199978679.jpg",
+                mapUrl: "https://maps.google.com/?q=Lipton+Seat+Sri+Lanka",
+                description: "Perched magnificently at a dizzying altitude of 1,970 meters (6,463 feet) atop the Poonagala hills near Haputale, this world-famous vantage point captures the very soul of Sri Lanka’s colonial and agricultural heritage. **Lipton’s Seat** is famously named after the legendary Scottish tea baron, Sir Thomas Lipton, who used to sit on this exact summit with a cup of tea to survey his sprawling global empire. The lookout sits within the historic Dambatenne Tea Estate—originally established by Lipton in 1890—where steep, winding pathways lined with vibrant green tea bushes lead up to a panoramic platform. Visited ideally at the break of dawn before a thick curtain of highland mist sweeps across the range, it offers a legendary 360-degree overlook that can stretch across multiple provinces, revealing shimmering distant lakes, endless emerald valleys, and even the faint glimmer of the southern coastline.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "45–50 km southwest of Badulla town (via Haputale or Bandarawela)."
+            },
+
+            "rangiri": {
+                title: "Dambulla Golden Rock Temple",
+                geo: "Matale District, Central Province",
+                image: "https://tourism.cp.gov.lk/sites/default/files/2023-02/unnamed.jpg",
+                mapUrl: "https://maps.google.com/?q=Dambulla+Cave+Temple",
+                description: "Carved directly into a massive, towering black gneiss rock outcrop that rises 160 meters above the surrounding plains, this sacred complex stands as the largest and best-preserved cave temple network in Sri Lanka. Rangiri Dambulla Raja Maha Viharaya dates back to the 1st century BCE, when King Valagamba sought refuge in these vast caverns before turning them into a magnificent spiritual sanctuary. Inside the five main sanctuary caves, visitors step into a surreal, dimly lit world where ancient Buddhist artistry completely blankets the interior; more than 150 meticulously sculpted statues—including a colossal 14-meter reclining Buddha carved right out of the living rock—stand guard under ceilings draped in vibrant, centuries-old religious murals. This UNESCO World Heritage site seamlessly blends raw, geological wonder with deep spiritual devotion, making it an essential pilgrimage for history enthusiasts exploring the island's Cultural Triangle.",
+                estimatedCost: "1000 per person",
+                transportType: "72–75 km north of Kandy via the main A9 highway."
+            },
+
+            "ibbankatuwa": {
+                title: "Ibbankatuwa Tranquil Reservoir",
+                geo: "Dambulla Region, Central Province",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReZDeUqfLqEavcTl2AXj7upBlaxulaWGKBQjybQPS_kv1POtbUtQxGeMk&s=10",
+                mapUrl: "https://maps.google.com/?q=Ibbankatuwa+Reservoir",
+                description: "Sprawling peacefully just a short distance from the historic Dambulla hub, this massive, sun-drenched reservoir serves as a tranquil oasis that beautifully mirrors the open skies of the central dry zone. Ibbankatuwa Lake (formally known as the Ibbankatuwa Wewa) is not only a vital lifeline for local emerald paddy fields and fishermen, but also sits directly adjacent to one of Sri Lanka's most profound archaeological mysteries—the prehistoric Ibbankatuwa Megalithic Burial Site, which dates back over 2,500 years. The lake itself is a haven for nature lovers, bordered by gently swaying reeds and shaded banks where wild birds gather at dusk. Whether you are catching a breathtaking sunset that paints the water in shades of fiery orange or enjoying a quiet lakeside breeze away from the bustling tourist trails, this scenic expanse offers a perfect blend of ancient heritage and calming natural beauty.",
+                estimatedCost: "1000 per person",
+                transportType: "78–82 km north of Kandy (just past Dambulla)."
+            },
+
+            "sigiriya": {
+                title: "Sigiriya Palace Citadel Rock",
+                geo: "Matale District, Central Province",
+                image: "https://www.kitesurfinglanka.com/wp-content/uploads/2023/07/dylan-shaw-smUAKwMT8XA-unsplash-1.jpg",
+                mapUrl: "https://maps.google.com/?q=Sigiriya+Rock+Sri+Lanka",
+                description: "Rising abruptly out of the dense central jungle like a colossal, vertical monolith of sheer granite, this jaw-dropping 200-meter-high fortress stands as an unparalleled masterpiece of ancient urban planning, engineering, and artistic brilliance. Sigiriya (the Lion Rock) was transformed in the 5th century CE by King Kashyapa into a secure, floating royal citadel, complete with advanced hydraulic water gardens, symmetrical moats, and a grand entrance flanked by monumental brick lion paws. Halfway up the sheer rock face, sheltered within a natural gallery, the world-famous Sigiriya Frescoes depict elegant, celestial maidens painted in brilliant mineral pigments that have survived the elements for over 1,500 years. Crowning the very summit are the terraced ruins of the upper palace, offering travelers a breathless 360-degree view over a endless ocean of green forest and cementing its status as one of the world's most astonishing archaeological wonders.",
+                estimatedCost: "3,000 per person",
+                transportType: "90–95 km north of Kandy."
+            },
+
+            "temple": {
+                title: "Temple of the Tooth",
+                geo: "Kandy District, Central Province",
+                image: "https://www.kitesurfinglanka.com/wp-content/uploads/2023/07/dylan-shaw-smUAKwMT8XA-unsplash-1.jpg",
+                mapUrl: "https://maps.google.com/?q=Sigiriya+Rock+Sri+Lanka",
+                description: "Nestled gracefully in the heart of the misty hill capital of Kandy, alongside the calm waters of the city's central lake, this magnificent royal palace complex serves as the spiritual epicenter of the global Buddhist community. The Temple of the Sacred Tooth Relic houses the left canine tooth of the Lord Buddha, a priceless historical artifact that has symbolized royal sovereignty, political power, and divine protection over Sri Lanka for millennia. Built with classic Kandyan architecture featuring intricate wood carvings, ivory-inlaid doorways, and a striking golden canopy that gleams against the mountain backdrop, the temple comes alive multiple times a day with the rhythmic thud of traditional drums and the scent of fresh frangipani blossoms during sacred Pooja rituals. It stands not merely as a historic monument, but as a living, breathing sanctuary of deep cultural pride and timeless devotion.",
+                estimatedCost: "100 per person",
+                transportType: "Located right in the heart of the city (0 km)."
+            },
+
+            "horton": {
+                title: "Horton Plains National Park",
+                geo: "Nuwara Eliya District, Central Province",
+                image: "https://www.attractionsinsrilanka.com/wp-content/uploads/2019/07/Horton-Plains-National-Park.jpg",
+                mapUrl: "https://maps.app.goo.gl/b67gzFYZQTgF38qN6",
+                description: "Spanning a vast, windswept plateau at an altitude of over 2,100 meters, this mist-shrouded montane wilderness stands as one of Sri Lanka’s most ecologically vital and visually arresting protected areas. **Horton Plains National Park** is a unique, high-altitude ecosystem characterized by rolling tussock grasslands, pristine cloud forests wrapped in moss, and a frosty highland climate that feels worlds apart from the tropical coastlines below. This UNESCO World Heritage site is a critical biodiversity hotspot, serving as the headwaters for three of the island's major rivers and harboring endemic wildlife like the majestic Sri Lankan sambar deer, purple-faced langurs, and the elusive Sri Lankan leopard. The park's legendary trekking loop guides hikers past the roaring waters of Baker's Falls and culminates at the world-famous World's End a sheer, jaw-dropping precipice that drops vertically for nearly 880 meters, offering a breathless, dizzying view over the southern plains to the distant horizon.",
+                estimatedCost: "2,000 - 10,000 per person",
+                transportType: "105–110 km south of Kandy."
+            },
+
+            "knuckles": {
+                title: "Knuckles Mountain Range",
+                geo: "Kandy and Matale District, Central Province",
+                image: "https://assets.reddottours.com/4462/1759298353_banner.jpg",
+                mapUrl: "https://maps.app.goo.gl/wRUA3uQEwe3J1drw9",
+                description: "Dominating the skyline of the Matale and Kandy districts, this rugged, UNESCO World Heritage-listed wilderness stands as one of the most geographically diverse and biologically rich mountain landscapes in South Asia. The **Knuckles Mountain Range** (known locally as *Dumbara Kanduvetiya*, or the Mist-Laden Hills) derives its English name from a series of five recumbent, towering peaks that closely resemble a clenched human fist when viewed from the Kandy basin. Rising to elevations of over 1,800 meters, the range acts as a critical climate barrier, packing a stunning variety of ecosystems—ranging from dry zone shrublands and humid lowland rainforests to unique, stunted pygmy cloud forests—into a single geographical area. A true playground for extreme trekkers and eco-adventurers, its hidden valleys hide isolated, traditional farming villages, pristine cascading waterfalls, and a treasure trove of endemic wildlife, all framed by sheer stone cliffs and a perpetual blanket of mountain mist.",
+                estimatedCost: "5,000 - 20,000 per person",
+                transportType: "40–50 km northeast of Kandy (depending on whether you enter via Hunnasgiriya or Panwila paths)."
+            },
+
+            "riverston": {
+                title: "Riverston",
+                geo: "Matale District, Central Province",
+                image: "https://dayouting.lk/img_uploads/tourist-places/7976471661339221.jpg",
+                mapUrl: "https://maps.app.goo.gl/oPTefMxxJ875TUpW6",
+                description: "Sweeping across the windy northern slopes of the Knuckles Range near Matale, this dramatic, mist-wrapped highland ridge stands as one of the most exhilarating and visually striking mountain passes in Sri Lanka. **Riverston** is celebrated for its raw, exposed geography, where a narrow road winds along sharp ridge-lines that are hit by near-constant, roaring mountain winds and a fast-rolling curtain of thick white fog. The area features a famous peak topped by a telecommunication tower, which hikers can summit via a scenic, breeze-buffeted trek through dwarf pygmy forests and unique montane vegetation. Offering a less crowded alternative to the southern hill country, Riverston rewards adventurers with staggering, sheer drop-offs—including the breathtaking Riverston Pittawala Pathana plains and the mini World's End—which reveal dizzying, panoramic views of deep valleys, traditional terraced rice paddies, and the untouched wilderness stretching far below.",
+                estimatedCost: "1,000 - 3,000 per person",
+                transportType: "60–65 km northeast of Kandy (heading up the mountain passes via Matale)."
+            },
+
+            "pitawala": {
+                title: "Pitawala Pathana Mini World's End",
+                geo: "Matale District, Central Province",
+                image: "https://www.lanka-excursions-holidays.com/uploads/4/0/2/1/40216937/pitawala-patana-dscf1695-1200_orig.jpg",
+                mapUrl: "https://maps.app.goo.gl/Q7mACNc2sCXYYWzK7",
+                description: "Spreading out like a velvety, vibrant green carpet across a unique underground rock slab in the Matale District, this rare montane grassland plain stands as one of the most ecologically fascinating plateaus within the Knuckles Conservation Forest. **Pitawala Pathana** spans roughly 10 hectares of gently sloping terrain, where an exceptionally thin layer of soil allows only a specific, highly adapted turf grass to thrive against the region's roaring mountain gusts. A short, breezy 750-meter nature trail cuts across this open expanse, leading hikers directly to the dramatic overhanging cliff edge known as **Mini World’s End** (*Punchi Lokanthaya*). Here, the flat earth suddenly dissolves into a dizzying, vertical drop of several hundred meters, exposing a breathless, wide-angle panorama of the Knuckles mountain range, deep forest valleys, and the sharp, distant silhouette of the legendary Lakegala peak. Protected as a crucial biodiversity reserve, this misty sanctuary protects fragile endemic treasures—including the rare *Patan Ala* grass and the critically endangered Dumbara rock frog—offering an unforgettable, open-sky trek suspended right over the edge of the wilderness.",
+                estimatedCost: "1,000 - 3,000 per person",
+                transportType: "60–65 km northeast of Kandy (heading up the mountain passes via Matale)."
+            },
+
+            "sera": {
+                title: "Sera Ella Waterfall",
+                geo: "Matale District, Central Province",
+                image: "https://thumbs.dreamstime.com/b/sera-ella-waterfall-sri-lanka-matale-district-405399216.jpg",
+                mapUrl: "https://maps.app.goo.gl/mdPzM7wcehWJU4Gz5",
+                description: "Hidden deep within the dense, untamed wilderness of the Dumbara Jungle near Laggala, this mesmerizing aquatic wonder offers an incredibly rare, interactive experience that sets it apart from any other cascade on the island. Tumble-dropping from a modest yet impactful height of 10 meters, **Sera Ella** is uniquely structured into two distinct, parallel columns of rushing mountain water fed by the confluence of the Kitul Canal and the Hunumadala River. What truly defines this hidden gem is the large, cool, rock-sheltered cave tucked directly behind the powerful liquid curtain; accessible via safe stone steps carved into the cliffside, it allows travelers to stand inside the hollow mountain face and gaze outward through a roaring wall of crystalline water. Surrounded by the vibrant biodiversity of the Matale District's Knuckles foothills and named poetically after either the native *Sera* fish or the drooping fronds of wild lemongrass, this perennial sanctuary remains a breathtakingly intimate escape for eco-adventurers looking to experience the beating heart of a rainforest waterfall from the inside out.",
+                estimatedCost: "1,000 - 3,000 per person",
+                transportType: "75–80 km northeast of Kandy (located deeper into the Knuckles foothills)."
+            },
+
+            "hulangala": {
+                title: "Hulangala Mini World's End",
+                geo: "Matale District, Central Province",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl6ajvVswkljYI_3F5pNcd48qPLYJsu30XVQ&s",
+                mapUrl: "https://maps.app.goo.gl/my5PypwQWKRgcxdbA",
+                description: "Perched dramatically on the boundaries of the Kurunegala and Matale districts near Selagama, this windy highland overlook stands as one of the most spectacular, off-the-beaten-path viewpoints in Sri Lanka's intermediate zone. **Hulangala** (appropriately translating to Windy Rock) is a massive, sheer granite cliff that sits atop the majestic Selagama tea estate, rising to an elevation that commands sweeping vistas over the surrounding lowlands. True to its name, the summit is hit by near-constant, roaring gusts of wind that whip across the open plains, often bringing a fast-moving blanket of mist that can swallow the entire peak in seconds. A trek to the edge reveals a mini World's End drop, offering hikers an exhilarating, bird's-eye view of the historic Deduru Oya reservoir, distant mountain ridges, and the sprawling green canopy of the Kurunegala plains stretching out to the horizon. Free from heavy commercial tourism, this pristine, breeze-buffeted plateau has become a favored sanctuary for campers and nature lovers seeking a raw, open-sky wilderness experience.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "50 km north of Kandy."
+            },
+
+            "aluviharaya": {
+                title: "Aluvihare Rock Temple",
+                geo: "Matale District, Central Province",
+                image: "https://assets.reddottours.com/4462/1759298353_banner.jpg",
+                mapUrl: "https://maps.app.goo.gl/4hiQJ2DwSVFQcKfD8",
+                description: "Nestled in a scenic valley just north of Matale, this deeply sacred rock sanctuary stands as one of the most historically profound milestones in the history of global Buddhism. The **Aluvihare Rock Temple** (Matale Aluvihare Raja Maha Viharaya) is a striking complex of towering, ancient boulder formations that form natural rock caves and narrow stone clefts. It was here, during the 1st century BCE under the reign of King Walagamba, that an assembly of 500 enlightened Buddhist monks meticulously wrote down the *Tripitaka* (the entire Buddhist Pali Canon) on palm leaves for the very first time, permanently preserving centuries of oral teachings against the threats of war and famine. Today, visitors can explore the dimly lit, historic caves adorned with intricate Kandyan-era religious frescoes and statue galleries—including a dramatic reclining Buddha—and witness local monks keeping the ancient art of ola-leaf writing alive, making it an essential, awe-inspiring pilgrimage for history lovers and spiritual seekers alike.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "32 km north of Kandy (just past Matale town)."               
+            },
+
+            "one": {
+                title: "One Tree Hills",
+                geo: " Matale District, Central Province",
+                image: "https://elkaduwaplantations.lk/wp-content/uploads/2023/01/FB_IMG_1674203616368.jpg",
+                mapUrl: "https://maps.app.goo.gl/jajPNA64WsdjGKwy7",
+                description: "Rising gently above the misty, colonial-era landscapes of Nuwara Eliya, this tranquil highland summit stands as one of the most accessible yet breathtaking vantage points in Sri Lanka's chilly hill country. Reaching an elevation of approximately 2,100 meters (6,890 feet) as the island's tenth-highest peak, **One Tree Hill** (commonly known as *Single Tree Hill*) derives its poetic name from a solitary, historic tree that once stood prominently on its crest. The trek to the top is a refreshing, easy-paced walk along winding paths that cut through vibrant green tea plantations and pockets of high-altitude cloud forest, often wrapped in a crisp, morning frost. At the summit, the sweeping 360-degree views reveal a stunning panorama of the red-roofed Nuwara Eliya town, the calm waters of Lake Gregory, and the towering silhouette of Pidurutalagala peak, making it a favored, peaceful retreat for travelers wishing to catch a spectacular highland sunrise above the mist.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "80 km south of Kandy (climbing up the winding roads through Gampola and Ramboda)."
+            },
+
+            "sembuwatta": {
+                title: "Sembuwatta Lake",
+                geo: " Matale District, Central Province",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMXLS_7XGWAJ-9kMcP4qhEj7fERp2b3hgyCg&s",
+                mapUrl: "https://maps.app.goo.gl/8QNZsE4vmD6X61yq6",
+                description: "Tucked away amidst the undulating, emerald-green peaks of the Campbell’s Lane Forest Reserve in the Matale District, this breathtakingly beautiful mountain reservoir stands as a stunning oasis of tranquility. **Sembuwatta Lake** is a deep, man-made lake created from a natural spring to generate electricity for the surrounding Elkaduwa tea plantation, sitting at a refreshing highland altitude wrapped in cool mountain air. The mirror-like, dark-green waters of the lake are framed by a striking forest of towering pine trees and meticulously manicured rows of tea bushes, giving the entire landscape a distinct, alpine-like atmosphere that feels entirely unique to Sri Lanka. Along the lakeside, beautifully designed summer houses and a natural, spring-fed swimming pool offer visitors a perfect spot to unwind, while the fast-rolling mountain mists that frequently dance across the water's surface add an ethereal, dreamlike quality to this hidden highland sanctuary.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "35 km north of Kandy (via Wattegama and the Elkaduwa estate roads)."
+            },
+
+            "ambuluwawa": {
+                title: "Ambuluwawa Tower",
+                geo: " Kandy District, Central Province",
+                image: "https://i0.wp.com/waywardwayfarer.com/wp-content/uploads/2024/07/Ambuluwawa-tower-sri-lanka.jpg?resize=800%2C533&ssl=1",
+                mapUrl: "https://maps.app.goo.gl/dgPzaLShcCS5wW6R7",
+                description: "Rising like a fantastical, spiral spire out of the forested peak of the Ambuluwawa Mountain near Gampola, this architectural marvel stands as Sri Lanka’s first multi-religious sanctuary and biodiversity center. Reaching a staggering height of approximately 48 meters (157 feet) atop a summit that rests 1,087 meters above sea level, **Ambuluwawa Tower** is instantly recognizable by its unique, cone-shaped design that closely resembles a Buddhist stupa wrapped in an external, winding staircase. As climbers ascend the increasingly narrow, open-air spiral steps, the journey transforms into an exhilarating, adrenaline-pumping challenge where the path shrinks to a tight squeeze near the very top. At its apex, the tower rewards brave travelers with an unmatched, dizzying 360-degree panorama of the central highlands—revealing a breathtaking tapestry of Sri Pada (Adam's Peak), the Knuckles Range, Hanthana, and the winding Mahaweli River snaking through the deep green valleys far below.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "25–28 km south of Kandy."
+            },
+
+            "gangaramaya": {
+                title: "Gangaramaya Temple",
+                geo: "Colombo District, Western Province",
+                image: "https://dustoftheworld.com/wp-content/uploads/TravelPics/2024_SriLanka/14_Colombo/srilanka-colombo-2024-0235.jpg",
+                mapUrl: "https://maps.app.goo.gl/bNKTeuJkXGebG47Q9",
+                description: "Situated gracefully along the banks of Beira Lake in the bustling heart of Colombo, this vibrant complex stands as one of Sri Lanka’s most eclectic, historically significant, and visually dazzling urban sanctuaries. Established in the late 19th century by the venerable scholar-monk Hikkaduwe Sri Sumangala Nayaka Thera, the **Gangaramaya Temple** is far more than a place of worship; it is a living museum and a thriving center of Buddhist learning. The temple’s architecture is a brilliant, cross-cultural tapestry that seamlessly blends Sri Lankan, Thai, Chinese, Indian, and even neoclassical European design elements. Inside its artifact-packed halls, visitors can explore a surreal collection of priceless treasures—ranging from massive brass Buddhas and ivory carvings to an astonishing array of vintage watches, antique cars, and sacred relics gifted by devotees from across the globe. Visually crowned by the *Seema Malaka*—an ethereal, wood-paneled meditation hall designed by legendary architect Geoffrey Bawa that floats serenely on the adjacent lake waters—this iconic temple offers an unforgettable, sensory-rich glimpse into the island's living spiritual heritage amidst a modern skyline.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "3–4 km from Colombo Fort"
+            },
+
+            "bolgoda": {
+                title: "Bolgoda Lake",
+                geo: "Colombo and the Kalutara District, Western Province",
+                image: "https://cdn.lakpura.com/images/LK94009097-02-E.JPG",
+                mapUrl: "https://maps.app.goo.gl/kfKW3Cm7u5V2XPHa6",
+                description: "Sprawling across a vast expanse of nearly 374 square kilometers on the southwestern coast of Sri Lanka, this massive, labyrinthine waterway stands as the largest natural freshwater lake on the island. **Bolgoda Lake** is a rich, interconnected estuarine ecosystem comprised of two primary bodies of water—the North Lake and the South Lake—linked by a complex network of narrow, winding canals that snake through the Colombo and Kalutara districts. Historically used as a vital log-rafting route for transporting timber from the Sinharaja rainforest during the colonial era, the lake has evolved into a premier sanctuary for biodiversity, sheltering a thriving population of mangrove species, wild birds, and diverse aquatic life. Today, its tranquil, glass-like waters, framed by luxury private villas and lush lakeside vegetation, serve as a favored playground for water sports enthusiasts, kayakers, and nature lovers seeking a serene, breeze-swept escape just a stone's throw away from the bustling capital city.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "25–30 km south of Colombo (accessible via Moratuwa or Piliyandala)."
+            },
+
+            "marsh": {
+                title: "Muthurajawela Marsh",
+                geo: "Gampaha District, Central Province",
+                image: "https://bit.ly/3Pvi4QL",
+                mapUrl: "https://maps.app.goo.gl/cyVccdDCoxFvRf9h7",
+                description: "Stretching along the coastal strip between Colombo and Negombo, this sprawling, sun-drenched wetland ecosystem stands as Sri Lanka’s largest and most vital urban saltwater peat bog. **Muthurajawela Marsh** (appropriately translating to Swamp of Royal Pearls) covers thousands of hectares of rich, interconnected waterways, dense mangrove forests, and reed beds that act as a crucial natural drainage system for the region. This biologically diverse sanctuary is an absolute haven for wildlife, sheltering over a hundred species of resident and migratory birds, alongside butterflies, monitor lizards, and the elusive saltwater crocodile. Best explored via a quiet, slow-paced boat safari along its winding canals, this serene wetland provides an unforgettable, eco-rich escape where the raw rhythm of coastal nature thrives right on the doorstep of the island's bustling commercial hubs.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "20–25 km north of Colombo center (heading towards Negombo)."
+            },
+
+            "mount_lavinia": {
+                title: "Mount Lavinia Beach",
+                geo: "Colombo District, Western Province",
+                image: "https://www.attractionsinsrilanka.com/wp-content/uploads/2019/08/Mount-Lavinia-Beach.jpg",
+                mapUrl: "https://maps.app.goo.gl/KNTJSoxEYBu9gtwH9",
+                description: "Fringed by swaying coconut palms and colonial-era grandeur, this iconic golden-sand coastline stands as one of Sri Lanka's most historic and beloved urban beach retreats. **Mount Lavinia Beach** is celebrated for its sweeping shoreline, lively seafood dining spots, and magnificent, romantic sunsets that paint the Indian Ocean horizon in vibrant hues. Historically tied to the legacy of British governors, its warm waters and soft sands provide a relaxing, salt-sprayed escape where city dwellers and travelers gather to unwind away from the capital's busy center.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "12–14 km south of central Colombo along the coastal Galle Road."
+            },
+
+            "beira_lake": {
+                title: "Beira Lake",
+                geo: "Colombo District, Western Province",
+                image: "https://c8.alamy.com/comp/JTMCP5/the-shopping-and-entertainment-district-of-colombo-located-on-bank-JTMCP5.jpg",
+                mapUrl: "https://maps.app.goo.gl/d7evpe1sty7SgsJVA",
+                description: "Sprawling quietly amidst the gleaming skyscrapers of downtown Colombo, this historic, multi-armed waterway serves as a vital green lung and scenic centerpiece for the capital city. **Beira Lake** is a peaceful urban oasis rich in heritage, featuring calm waters where visitors can ride iconic swan paddleboats or walk along shady, breeze-swept promenades. Floating elegantly on its surface is the modern Seema Malaka meditation pavilion, making the lake a seamless blend of contemporary city life, natural tranquility, and spiritual calm.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "1–2 km from Colombo Fort."
+            },
+
+            "beddagana_wetland": {
+                title: "Beddagana Wetland Park",
+                geo: "Colombo District, Western Province",
+                image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/79/9b/28/caption.jpg?w=1200&h=-1&s=1",
+                mapUrl: "https://maps.app.goo.gl/Yz6MdfWqeRC5RAqD6",
+                description: "Tucked quietly within the administrative capital of Sri Jayawardenepura Kotte, this beautifully designed eco-sanctuary protects a vital, pristine marshland ecosystem along the Diyawanna Lake. **Beddagana Wetland Park** features wooden boardwalks that wind seamlessly through dense mangrove canopies, vibrant reed beds, and quiet butterfly gardens. It serves as an absolute haven for nature lovers and birdwatchers, sheltering a diverse array of migratory birds, dragonflies, and the rare, endangered fishing cat in a tranquil oasis surrounded by urban life.",
+                estimatedCost: "2,000 - 10,000 per person",
+                transportType: "12–15 km southeast of central Colombo (located in Sri Jayawardenepura Kotte)."
+            },
+
+            "mirissa_beach": {
+                title: "Mirissa Beach",
+                geo: "Matara District, Southern Province",
+                image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/96/58/df/plaz-z-jizniho-vybezku.jpg?w=900&h=500&s=1",
+                mapUrl: "https://maps.app.goo.gl/yMRrj7e6Cc7EE9Ev9",
+                description: "Fringed by swaying coconut palms and shaped like a perfect crescent moon, this vibrant coastal sanctuary stands as one of Sri Lanka's premier beach destinations. **Mirissa Beach** is internationally celebrated for its powdery golden sands, excellent surf breaks, and its status as a world-class launching point for blue whale watching expeditions. The beach features the iconic, rock-island formation known as Parrot Rock, offering panoramic views of the turquoise waters, while its shoreline comes alive at sunset with relaxed seafood restaurants and a laid-back tropical nightlife scene.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "10–12 km west of Matara (a short drive along the coastal road)."
+            },
+
+            "galle_fort": {
+                title: "Galle Fort",
+                geo: "Galle District, Southern Province",
+                image: "https://do6raq9h04ex.cloudfront.net/sites/8/2021/07/galle-fort-1050x700-1.jpg",
+                mapUrl: "https://maps.app.goo.gl/7oVkj1QxyQHfGFmx6",
+                description: "Guarding the southwestern coastline with its massive, ocean-battered ramparts, this UNESCO World Heritage site stands as a living monument to centuries of European colonial history blended with Sri Lankan culture. Originally built by the Portuguese in the 16th century and heavily fortified by the Dutch, **Galle Fort** encloses a vibrant maze of cobblestone streets, old coral-brick buildings, and historic red-roofed villas. Walking through its atmospheric alleyways reveals a trendy hub filled with boutique cafes, art galleries, and historic churches, all culminating at the iconic whitewashed Galle Lighthouse overlooking the Indian Ocean.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "45 km west of Matara (accessible via the scenic coastal A2 highway or the Southern Expressway)."
+            },
+
+            "hiriketiya_beach": {
+                title: "Hiriketiya Beach",
+                geo: "Matara District, Southern Province",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJtYRW7pev6KkbTnaiETuOlKAXjHPm4vNxxg&s",
+                mapUrl: "https://maps.app.goo.gl/X3ULDxLwMyTPjHAYA",
+                description: "Tucked away inside a deep, horseshoe-shaped bay near Dikwella, this coastal hideaway stands as Sri Lanka's ultimate bohemian surf paradise. **Hiriketiya Beach** is uniquely protected by a dense jungle headland, creating a spectacular microclimate that delivers reliable, year-round waves suitable for both beginner longboarders and seasoned reef-riders. The shoreline features a distinct, laid-back atmosphere where cozy surf schools, trendy eco-cafes, and rustic wooden daybeds blend into the palm forest, making it a favorite retreat for digital nomads and surf travelers looking for raw tropical charm.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "30–35 km east of Matara (located near Dikwella)."
+            },
+
+            "sinharaja_forest": {
+                title: "Sinharaja Forest Reserve",
+                geo: "Matara/Galle/Ratnapura District, Southern Province",
+                image: "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/0a/75/63/b6.jpg",
+                mapUrl: "https://maps.app.goo.gl/n4HkfVPAH6DJTBxB8",
+                description: "Sprawling across a rugged mountain landscape in the wet zone, this pristine UNESCO World Heritage site stands as Sri Lanka’s last remaining undisturbed lowland rainforest ecosystem. **Sinharaja Forest Reserve** is a global biodiversity hotspot of immense ecological value, sheltering more than 60% of the island's endemic trees and an incredible concentration of endemic wildlife, including the rare purple-faced langur, green-billed coucal, and brilliant bird flocks. Winding footpaths guide eco-hikers through dense, moss-covered tree canopies, rushing jungle streams, and pristine hidden waterfalls, offering an immersive look into an ancient jungle ecosystem.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "60–70 km north of Matara (heading inland up through Akuressa towards the Deniyaya/Pitadeniya southern entrance gates)."
+            },
+
+            "mulkirigala_temple": {
+                title: "Mulgirigala Rock Temple",
+                geo: "Hambantota District, Southern Province",
+                image: "https://www.honeymoonguidesrilanka.com/wp-content/uploads/2024/11/Mulkirigala-Cave-Temple-1200x630-1.jpg",
+                mapUrl: "https://maps.app.goo.gl/tzUoyyvAysmpupAA8",
+                description: "Rising dramatically over 200 meters out of the surrounding coconut plains near Tangalle, this ancient monastic complex stands as a breathtaking vertical marvel of Buddhist heritage. **Mulkirigala Rock Temple** (Mulkirigala Raja Maha Viharaya) consists of seven historic cave temples distributed across four distinct terraced levels, tracing its origins back over 2,000 years. Visitors climb a series of shaded stone steps to discover caves adorned with exquisite Kandyan-era religious frescoes and massive reclining Buddha statues, all surrounded by wild monkeys, while the very summit provides a stunning panoramic view over the southern landscape.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "45–50 km northeast of Matara (traveling via Beliatta or Tangalle)."
+            },
+
+            "silent_beach": {
+                title: "Tangalle Silent Beach",
+                geo: "Hambantota District, Southern Province",
+                image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/23/2e/a6/a2/der-silent-beach-in-unakuruwa.jpg?w=900&h=500&s=1",
+                mapUrl: "https://maps.app.goo.gl/QTaPD3q3vGnpDm7N6",
+                description: "Hidden away from mainstream tourist trails behind a dense screen of tall coconut palms, this breathtakingly wild coastline stands as one of the most exclusive and untouched beaches in Sri Lanka. True to its name, **Tangalle Silent Beach** (Amanwella Beach) is a pristine, golden-sand sanctuary where the lack of commercial crowds leaves only the sound of powerful, crashing turquoise waves. The vast, uninterrupted stretch of deep blue water and soft sand makes it a perfect, romantic oasis for long walks and complete relaxation, offering a slice of private tropical paradise along the island's southern shores.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "45 km east of Matara town."
+            },
+
+            "mihintale": {
+                title: "Mihintale",
+                geo: "Anuradhapura District, North Central Province",
+                image: "https://cdn.lakpura.com/images/LK94009792-01-E.JPG",
+                mapUrl: "https://maps.app.goo.gl/bDkb6w2Vn2K8A5km8",
+                description: "Rising dramatically as a rugged mountain peak near Anuradhapura, this deeply revered sanctuary is widely celebrated as the cradle of Buddhism in Sri Lanka. **Mihintale** marks the historic site where the enlightened monk Mahinda met King Devanampiyatissa in the 3rd century BCE, permanently transforming the island's spiritual identity. Visitors ascend a grand stairway of over 1,800 ancient stone steps shaded by fragrant frangipani trees to discover a sacred complex of historic stupas, rock carvings, and the iconic Ambasthala Dagaba, all culminating in breathtaking panoramic views over the surrounding emerald plains.",
+                estimatedCost: "5000 - 2,000 per person",
+                transportType: "14–16 km east of Anuradhapura (along the A12 highway)."
+            },
+
+            "wilpattu_national_park": {
+                title: "Wilpattu National Park",
+                geo: "Anuradhapura/Puttalam District, North Central/North Western Province",
+                image: "https://travelrebels.com/wp-content/uploads/2024/03/Wilpattu-National-Park-hele-of-halve-dag-safari.jpg",
+                mapUrl: "https://maps.app.goo.gl/3Pq116iBPu2YbLaj9",
+                description: "Sprawling across a vast, untamed landscape on the northwest coast, this magnificent wilderness stands as Sri Lanka's largest and oldest national park. **Wilpattu National Park** is internationally unique for its dense network of 'Willus'—natural, rain-fed freshwater lakes enclosed by striking white sand rims that attract a wealth of wildlife. This dry-zone sanctuary offers an incredibly raw safari experience, serving as a vital stronghold for the majestic Sri Lankan leopard, sloth bears, Asian elephants, and a dazzling array of endemic waterfowl hidden within the ancient forest glades.",
+                estimatedCost: "3,000 - 10,000 per person",
+                transportType: "30–35 km west of Anuradhapura town center (to the main park entrance gate at Hunuwilgama)."
+            },
+
+            "kala_wewa": {
+                title: "Kala Wewa",
+                geo: "Anuradhapura District, North Central Province",
+                image: "https://www.themiracleisland.com/images/sri-lanka-guide/sri-lanka-wildlife/kalawewa.jpg",
+                mapUrl: "https://maps.app.goo.gl/tTVmtFFoLv2ziUTPA",
+                description: "Stretching out like a massive inland sea, this spectacular twin reservoir stands as a towering masterpiece of ancient Sri Lankan hydraulic engineering. Constructed in the 5th century CE by the visionary King Dhatusena, **Kala Wewa** features a colossal earthen dam and a sophisticated spillway system that has sustained local agriculture for generations. Feeding the historic Yoda Ela canal to carry water all the way to Anuradhapura, the lake's serene waters offer a peaceful retreat where wild elephant herds frequently gather along the banks at twilight, showcasing a perfect harmony between ancient heritage and nature.",
+                estimatedCost: "1,000 - 3,000 per person",
+                transportType: "55–60 km south of Anuradhapura."
+            },
+
+            "ritigala_forest": {
+                title: "Ritigala Forest Monastery",
+                geo: "Anuradhapura District, North Central Province",
+                image: "https://applevacation.sgp1.cdn.digitaloceanspaces.com/apple-vacations/itineraries/package/cover/1780035184185-91897789-665622890864080-2934839968985513984-o-1.webp",
+                mapUrl: "https://maps.app.goo.gl/8qBogw2DXWnrLCeY9",
+                description: "Enshrouded in a perpetual blanket of mountain mist and deep jungle, this remote mountain range protects the ghostly ruins of a centuries-old ascetic Buddhist monastery. **Ritigala Forest Monastery** rises sharply above the surrounding dry plains, creating a distinct microclimate that supports lush, endemic medicinal herbs found nowhere else in the region. Winding stone pathways, symmetrical sunken bathing ponds, and massive stone meditation platforms built by the Panisavaka monks blend seamlessly into the dense jungle floor, offering travelers an incredibly mystical, silent atmosphere far removed from traditional historical trails.",
+                estimatedCost: "1,000 - 3,000 per person",
+                transportType: "40–45 km southeast of Anuradhapura."
+            },
+
+            "avukana_buddha": {
+                title: "Avukana Buddha Statue",
+                geo: "Anuradhapura District, North Central Province",
+                image: "https://lakpura.com/cdn/shop/files/LK71002D81-05-E.jpg?v=1731064679&width=1445",
+                mapUrl: "https://maps.app.goo.gl/rEm2Q1YLdCHv9H3P9",
+                description: "Carved meticulously out of a single, colossal granite rock face during the 5th century CE, this breathtaking statue stands as the finest example of standing Buddha sculptures in Sri Lanka. The **Avukana Buddha Statue** towers to a magnificent height of over 12 meters, depicting the master in the rare Asisa Mudra pose of blessing. The ancient sculptor's sheer precision is legendary, carved so perfectly that a raindrop falling from the tip of the statue's nose would land directly in the narrow space between his feet. This architectural marvel looks out over the pristine waters of the Kala Wewa reservoir, radiating a sense of timeless calm and artistic perfection.",
+                estimatedCost: "1,000 - 3,000 per person",
+                transportType: "50–52 km south of Anuradhapura town center."
+            },
+
+            "jaya_sri_maha_bodhi": {
+                title: "Jaya Sri Maha Bodhi",
+                geo: "Anuradhapura District, North Central Province",
+                image: "https://www.shutterstock.com/shutterstock/photos/1595974219/display_1500/stock-photo-jaya-sri-maha-bodhi-the-oldest-living-human-planted-tree-in-the-world-with-a-known-planting-date-in-1595974219.jpg",
+                mapUrl: "https://maps.app.goo.gl/Ya36uGAgWKm1Su2G9",
+                description: "Nestled serenely within the historic Mahamewna Gardens of Anuradhapura, this deeply sacred tree stands as the oldest historically documented, human-planted tree in the world. The **Jaya Sri Maha Bodhi** grew from a sacred sapling brought from the original Bodhi tree in India by Sanghamitta Theri, under which Lord Buddha attained enlightenment. Protected continuously by dedicated guardians for over 2,200 years through countless invasions and royal dynasties, the tree sits atop a grand, golden-fenced terrace where the quiet chanting of pilgrims and the gentle rustling of its heart-shaped leaves create an unforgettable atmosphere of living devotion.",
+                estimatedCost: "500 - 2,000 per person",
+                transportType: "1–3 km from Anuradhapura town center."
+            },
+
+            "sathmahal_prasadaya": {
+                title: "Sathmahal Prasadaya",
+                geo: "Polonnaruwa District, North Central Province",
+                image: "https://c8.alamy.com/comp/KWYG5R/sathmahal-or-satmahal-prasadaya-is-a-seven-storied-palace-in-the-ancient-KWYG5R.jpg",
+                mapUrl: "https://maps.app.goo.gl/5xzPuroj9quWU9bY6",
+                description: "Tucked quietly within the northern corner of the historic Polonnaruwa Quadrangle, this enigmatic brick monument stands as one of the most structurally unique and unusual ruins in Sri Lanka. **Sathmahal Prasadaya** (translating to 'Seven-Story Palace') is a solid, stepped pyramid structure that rises across seven progressively diminishing tiers, built on a square ground plan. Unlike traditional Sinhalese Buddhist stupas, its distinctive step-pyramid architecture strongly mirrors the ancient Khmer designs of Cambodia and the Mon temples of Thailand, leading historians to believe it was constructed for the King's foreign mercenary soldiers, the *Velakkara* guard. Though the top level has partially crumbled over time, the lower tiers still retain remnants of ancient plasterwork and delicate stucco figures standing in niches, making it a captivating historical puzzle for travelers exploring the medieval capital.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "100–105 km southeast of Anuradhapura (traveling via Maradankadawela and Habarana)."
+            },
+
+            "adams_peak": {
+                title: "Adam's Peak",
+                geo: "Ratnapura District, Sabaragamuwa Province",
+                image: "https://lakpura.com/cdn/shop/products/LK74630200-02-E-1280-720.jpg?v=1626099286",
+                mapUrl: "https://maps.app.goo.gl/23X23p7fPLSCbFsq8",
+                description: "Towering majestically into the clouds at an elevation of 2,243 meters, this iconic conical mountain stands as a world-renowned holy sanctuary revered by multiple global faiths. **Adam's Peak** (Sri Pada) is celebrated for the sacred footprint indentation carved near its summit, believed by Buddhists to belong to Lord Buddha, by Hindus to Lord Shiva, and by Christians and Muslims to Adam. The seasonal night-time pilgrimage sees thousands of devotees and travelers tackle a challenging flight of thousands of stone steps, lit by a winding ribbon of lights, all striving to reach the peak before dawn to witness a legendary, triangular shadow cast by the mountain across the misty lowlands at sunrise.",
+                estimatedCost: "3,000 - 5,000 per person",
+                transportType: "30 km northeast to the trail start point (Palabaddala), followed by a steep 7,350+ ft mountain climb."
+            },
+
+            "bopath_ella": {
+                title: "Bopath Ella",
+                geo: "Ratnapura District, Sabaragamuwa Province",
+                image: "https://lankatraveldirectory.com/wp-content/uploads/2018/03/2096_Bopath-Ella-Waterfall-Kuruwita-1.jpg",
+                mapUrl: "https://maps.app.goo.gl/44FAbLwhs5grNy398",
+                description: "Tumbling gracefully inside the lush forest valleys near Kuruwita, this exceptionally famous 30-meter cascade stands out for its unmistakable and poetic shape. Fed by the waters of the Kuru Ganga, **Bopath Ella** flows through a narrow stone opening before broadening out into a wide, dramatic drop that perfectly mimics the shape of a sacred Bo leaf (*Ficus religiosa*). Its rich geological formation, ease of access, and deep connections to local folklore make it a highly favored recreational escape for travelers wishing to swim in cooler natural rock pools or picnic along the lush, breeze-swept riverbanks.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "15 km northwest of Ratnapura."
+            },
+
+            "kitulgala": {
+                title: "Kitulgala",
+                geo: "Kegalle District, Sabaragamuwa Province",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxB4NKQRylZ3GCXmQEqWk8-qxXGK89cvfF_Q&s",
+                mapUrl: "https://maps.app.goo.gl/D5zGsP7RxYD6YRjX7",
+                description: "Cradled by the dense, rain-soaked jungles of the wet zone along the roaring Kelani River, this vibrant riverside town serves as Sri Lanka's undisputed capital of adventure sports. **Kitulgala** is internationally famous for its exhilarating white-water rafting runs, which tackle thrilling grade 2 and 3 rapids cutting through rugged rock canyons. Beyond the rushing river currents, this rich ecosystem offers a playground for canyoning, waterfall abseiling, jungle trekking, and birdwatching, famously providing the raw backdrop for the Oscar-winning 1957 classic film *The Bridge on the River Kwai*.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "60–65 km north of Ratnapura (traveling via Kuruwita and Avissawella)."
+            },
+
+            "belilena_cave": {
+                title: "Belilena Cave",
+                geo: "Kegalle District, Sabaragamuwa Province",
+                image: "https://www.lanka-excursions-holidays.com/uploads/4/0/2/1/40216937/belilena-dsc-0028-1200_orig.jpg",
+                mapUrl: "https://maps.app.goo.gl/3JCbqyFHS4KmcSrH9",
+                description: "Tucked behind a striking wall of jungle vines and a gentle waterfall near Kitulgala, this massive prehistoric rock shelter stands as one of the most critical archaeological sites in South Asia. **Belilena Cave** protects the ancient living grounds of the prehistoric 'Balangoda Man' (*Homo sapiens balangodensis*), with excavations revealing skeletal remains, geometric stone tools, and charcoal remnants dating back over 32,000 years. Exploring the dark, damp interior of this ancient cavern offers an immersive, humbling trek into the deep roots of human history, surrounded by the untamed sounds of the rainforest.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "60–65 km north of Ratnapura (traveling past Kuruwita and Avissawella up toward the Kitulgala area)."
+            },
+
+            "pinnawala_orphanage": {
+                title: "Pinnawala Elephant Orphanage",
+                geo: "Kegalle District, Sabaragamuwa Province",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC-Xplkm0mP4f-FMO64nc6TxzFiDQszeuJ3w&s",
+                mapUrl: "https://maps.app.goo.gl/smTwURgLHJ4Xn6C66",
+                description: "Sprawling across a lush, 25-acre coconut plantation along the Maha Oya river, this pioneering conservation facility stands as a globally recognized sanctuary for displaced Asian elephants. Established in 1975 to care for orphaned and unweaned calves found in the wild, the **Pinnawala Elephant Orphanage** has grown to harbor one of the largest captive herds in the world. The absolute highlight of the sanctuary is the daily river procession, where dozens of these majestic giants amble down through the town streets together to bathe, splash, and frolic in the wide river waters under the tropical sun.",
+                estimatedCost: "5,000 - 20,000 per person",
+                transportType: "90–95 km north of Ratnapura (traveling up past Karawanella and Kegalle town)."
+            },
+
+            "udawalawe_national_park": {
+                title: "Udawalawe National Park",
+                geo: "Ratnapura/Hambantota District, Sabaragamuwa/Southern Province",
+                image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/60/97/47/caption.jpg?w=800&h=800&s=1",
+                mapUrl: "https://maps.app.goo.gl/NMgZGXwnQ4P1ZGtZ7",
+                description: "Framed by the dramatic, distant mountain ridges of the central highlands, this vast expanse of open scrub country and glowing grasslands stands as a world-class sanctuary for viewing wild Asian elephants. **Udawalawe National Park** surrounds a massive central reservoir, creating an ideal habitat that supports a thriving population of hundreds of elephants that are remarkably easy to spot roaming in large family herds. A jeep safari across these sun-bleached plains also offers incredible sightings of wild water buffalo, spotted deer, mugger crocodiles, and an immense variety of birds of prey, providing an authentic, African-style safari experience in the heart of Sri Lanka.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "75–80 km southeast of Ratnapura (traveling via Pelmadulla and Kahawatta)."
+            },
+
+            "nilaveli_beach": {
+                title: "Nilaveli Beach",
+                geo: "Trincomalee District, Eastern Province",
+                image: "https://dayouting.lk/img_uploads/tourist-places/4821481675879721.jpg",
+                mapUrl: "https://maps.app.goo.gl/kMg7Hkyr869k9nDB8",
+                description: "Stretching along the pristine northeastern coastline, this world-renowned shoreline stands as a masterclass in coastal tranquility and raw beauty. **Nilaveli Beach** is deeply admired for its wide, uninterrupted stretches of ultra-fine golden sands and exceptionally clear, calm turquoise waters that gently lap the shore. Free from heavy commercial overcrowding, it provides an idyllic, sun-drenched sanctuary for travelers seeking absolute relaxation, morning yoga by the sea, or a peaceful stepping stone toward nearby marine adventures.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "12–15 km north of Trincomalee town center."
+            },
+
+            "pigeon_island": {
+                title: "Pigeon Island National Park",
+                geo: "Trincomalee District, Eastern Province",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBKzu9AIKZzVu28CR4HPT3h0EDRsc4eyR4uQ&s",
+                mapUrl: "https://maps.app.goo.gl/Tr4eDNHBDgw1MeoS7",
+                description: "Situated just a few kilometers off the coast of Nilaveli, this iconic twin-island reserve stands as one of only two marine national parks in Sri Lanka. **Pigeon Island National Park** derives its name from the thousands of wild rock pigeons that nest within its jagged crags. Below the surface, it reveals a spectacular underwater paradise, protecting some of the best-preserved coral reefs on the island. The shallow, crystal-clear waters serve as a premier snorkeling destination, giving adventurers a thrilling, close-up encounter with majestic blacktip reef sharks, green sea turtles, and hundreds of vibrant coral fish species.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "12–15 km north of Trincomalee town center."
+            },
+
+            "arugam_bay": {
+                title: "Arugam Bay",
+                geo: "Ampara District, Eastern Province",
+                image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/f8/5f/0f/beach.jpg?w=1200&h=-1&s=1",
+                mapUrl: "https://maps.app.goo.gl/cztcYD8MNwQ6z5hw9",
+                description: "Curving gracefully along the sun-baked southeastern coast, this legendary, crescent-shaped point break stands firmly as Sri Lanka’s ultimate surf capital and a premier global surf destination. **Arugam Bay** hosts major international surfing competitions, boasting long, consistent right-hand point breaks that attract wave-riders from every corner of the world during the dry season. Beyond its world-class surf swells, the town possesses a uniquely vibrant, bohemian atmosphere filled with beachfront cabanas, lively open-air juice bars, and a relaxed, artistic community that seamlessly merges coastal adventure with a laid-back tropical lifestyle.",
+                estimatedCost: "3,000 - 10,000 per person",
+                transportType: "240–250 km south of Trincomalee."
+            },
+
+            "koneswaram_temple": {
+                title: "Koneswaram Temple",
+                geo: "Trincomalee District, Eastern Province",
+                image: "https://nexttravelsrilanka.com/wp-content/uploads/2023/02/Koneswaram-Hindu-Temple.jpg",
+                mapUrl: "https://maps.app.goo.gl/aj7ohd53SoZEZiN1A",
+                description: "Perched dramatically atop the sheer rock precipice of Swami Rock, thousands of feet above the deep blue waters of Trincomalee harbor, this classical Hindu complex stands as a profound spiritual monument. Known historically as the 'Temple of a Thousand Pillars,' **Koneswaram Temple** is a deeply sacred Kovil dedicated to Lord Shiva, possessing roots that stretch back well over two millennia. Rebuilt beautifully after colonial-era Portuguese destruction, the vibrant shrine features elaborate religious carvings, towering statues, and spectacular views over the sheer cliff drop known as Lover's Leap, casting an aura of timeless majesty over the eastern sea.",
+                estimatedCost: "500 - 2,000 per person",
+                transportType: "2–3 km from Trincomalee town center."
+            },
+
+            "pasikudah_beach": {
+                title: "Pasikudah Beach",
+                geo: "Batticaloa District, Eastern Province",
+                image: "https://www.lovesrilanka.org/wp-content/uploads/2020/04/Pasikuda-Bay-1920.jpg",
+                mapUrl: "https://maps.app.goo.gl/1qndkq8cr1MGuUiXA",
+                description: "Boasting one of the most unique and protected marine layouts on the island, this breathtaking coastal stretch near Batticaloa is celebrated for its remarkably calm, glass-like waters. **Pasikudah Beach** features a massive, shallow outer reef system that blocks strong ocean currents, creating a vast, natural, wave-free pool where swimmers can safely wade out hundreds of meters from the shore into the waist-deep sea. Framed by a curved bay of soft white sand and high-end luxury resorts, it serves as a premier destination for families, beach walkers, and water sports enthusiasts looking for a tranquil tropical haven.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "105–110 km south of Trincomalee."
+            },
+
+            "lahugala_national_park": {
+                title: "Lahugala Kitulana National Park",
+                geo: "Ampara District, Eastern Province",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqej_iC9jkv943ssRuYIVatNi-viznjLllbQ&s",
+                mapUrl: "https://maps.app.goo.gl/42tdiNrRCAYzCHTg9",
+                description: "Despite being one of the smallest reserves in Sri Lanka, this hidden wilderness oasis within the Ampara District is an exceptionally critical conservation habitat for the island's wildlife. **Lahugala National Park** centers around the vast, scenic Lahugala, Kitulana, and Mahawewa reservoirs, which are heavily blanketed by *Settu* grass—a highly prized nutritional delicacy for wild elephants. During the dry season, this peaceful park becomes a breathtaking theater of nature, attracting spectacular herds of over a hundred majestic elephants that gather along the tank edges to graze, bathe, and socialize, entirely free from heavy tourist crowds.",
+                estimatedCost: "3,000 - 5,000 per person",
+                transportType: "235–245 km south of Trincomalee."
+            },
+
+            "kalpitiya": {
+                title: "Kalpitiya",
+                geo: "Puttalam District, North Western Province",
+                image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/23/d9/ca/nearly-1600-km-os-beaches.jpg?w=1000&h=-1&s=1",
+                mapUrl: "https://maps.app.goo.gl/LbcbLUAj6F73qDicA",
+                description: "Stretching out as a pristine, sun-drenched peninsula that separates the Puttalam Lagoon from the Indian Ocean, this coastal paradise stands as Sri Lanka’s premier destination for marine adventure and wind sports. **Kalpitiya** is globally renowned as a top-tier kitesurfing hotspot, attracting riders from around the world to its stable, roaring trade winds and flat-water lagoons. Beyond the sails, its deep blue offshore waters serve as a spectacular playground for hundreds of playful spinner dolphins and migrating whales, while its quiet mangrove paths and rustic fishing villages offer an authentic look into the untamed beauty of the northwest coast.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "135–145 km northwest of Kurunegala."
+            },
+
+            "wilpattu_southern": {
+                title: "Wilpattu National Park",
+                geo: "Puttalam District, North Western Province",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE3bibICjfJuzq7Grc2wbnf7m9eH2I2QNj-w&s",
+                mapUrl: "https://maps.app.goo.gl/XC6tZojaiShyLAJeA",
+                description: "Situated near Eluwankulama just across the scenic Kala Oya river, this strategic southern gateway offers an incredibly convenient and immersive entry point into Sri Lanka’s largest national park. **Wilpattu National Park (Southern Entrance)** provides travelers coming from Colombo or Chilaw with direct access to the park's dense dry-zone forests and unique rain-fed 'Willu' lakes. Entering from this side allows safari-goers to explore less crowded paths, crossing historical landscapes and pristine habitats where majestic leopards, sloth bears, and wild elephants roam freely through the ancient wilderness.",
+                estimatedCost: "2,000 - 6,000 per person",
+                transportType: "165–170 km of kurunegala."
+            },
+
+            "munneswaram_temple": {
+                title: "Munneswaram Temple",
+                geo: "Puttalam District, North Western Province",
+                image: "https://i.ytimg.com/vi/jnaCiKiARws/maxresdefault.jpg",
+                mapUrl: "https://maps.app.goo.gl/JJ4Pn3jaHHt2zSJ19",
+                description: "Located just outside the town of Chilaw, this deeply revered, sprawling religious complex stands as one of the most ancient and significant Hindu sanctuaries in Sri Lanka. **Munneswaram Temple** is part of the legendary *Pancha Ishwarams*, five historical coastal temples dedicated to Lord Shiva, possessing myths that trace back to the epic Ramayana era. The complex is uniquely inclusive, drawing thousands of Buddhist, Christian, and Hindu devotees alike. Its vibrant architecture, intricately carved shrines, and the thunderous energy of its annual chariot festivals fill the sacred grounds with an unforgettable atmosphere of timeless, cross-cultural devotion.",
+                estimatedCost: "1,000 - 3,000 per person",
+                transportType: "65–70 km west of Kurunegala."
+            },
+
+            "yapahuwa_fortress": {
+                title: "Yapahuwa Rock Fortress",
+                geo: "Kurunegala District, North Western Province",
+                image: "https://st3.depositphotos.com/4205271/15008/i/1600/depositphotos_150085056-stock-photo-yapahuwa-fortress-capitals-of-medieval.jpg",
+                mapUrl: "https://maps.app.goo.gl/4Uyc1z8iviHB9JxdA",
+                description: "Rising abruptly over a hundred meters out of the surrounding lowlands like a colossal granite wave, this dramatic citadel once served as the brief, brilliant capital of medieval Sri Lanka in the late 13th century. **Yapahuwa Rock Fortress** is internationally celebrated for its monumental, highly ornate stone stairway that climbs steeply up the rock face, guarded by beautifully sculpted, stone-carved lions that feature a distinct Chinese architectural influence. Built by King Buvanekabahu I to safeguard the sacred Tooth Relic, this historic stronghold combines military defensive engineering with exquisite artistic mastery, offering travelers an exhilarating climb and sweeping views over the plains.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "45–48 km north of Kurunegala (via Wariyapola and Maho)."
+            },
+
+            "anawilundawa_sanctuary": {
+                title: "Anawilundawa Bird Sanctuary",
+                geo: "Puttalam District, North Western Province",
+                image: "https://lakpura.lk/cdn/shop/products/LK75150100-02-E-1280-720.jpg?v=1620986161&width=1445",
+                mapUrl: "https://maps.app.goo.gl/ZDaU8VegQMYkEYT26",
+                description: "Nestled quietly between the coastal highway and the sea near Chilaw, this complex wetland eco-sanctuary stands as one of Sri Lanka’s vital Ramsar-protected wetlands. **Anawilundawa Bird Sanctuary** is uniquely designed around a brilliant, centuries-old system of seven interconnected man-made reservoirs that seamlessly merge freshwater, saltwater, and mangrove environments. This rich ecological layout serves as a crucial pit-stop and nesting ground for thousands of resident and rare migratory birds—including majestic openbills, herons, and egrets—making it a serene paradise for birdwatchers looking to observe thriving avian life.",
+                estimatedCost: "2,000 - 5,000 per person",
+                transportType: "85–90 km west of Kurunegala (traveling via Wariyapola and Chilaw to link up with the main Colombo-Puttalam highway)."
+            },
+
+            "bar_reef": {
+                title: "Bar Reef Marine Sanctuary",
+                geo: "Puttalam District, North Western Province",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbYnui1BAQbwYh4hdfqNudeSLBkN1w1_CZAg&s",
+                mapUrl: "https://maps.app.goo.gl/JLbZEkbhHrfiyTrPA",
+                description: "Sprawling beneath the crystal-clear waters just off the coast of the Kalpitiya peninsula, this highly protected underwater treasure stands as the largest and most biodiverse coral reef system in Sri Lanka. The **Bar Reef Marine Sanctuary** is an exceptionally vital marine ecosystem, harboring an incredible array of vibrant staghorn corals, manta rays, reef sharks, and hundreds of tropical fish species. Subject to strict environmental conservation to encourage natural regeneration, this pristine underwater world offers divers and snorkelers a rare glimpse into a flourishing marine wilderness, reminding us of the raw beauty hidden just beneath the ocean's surface.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "145–155 km northwest of Kurunegala"
+            },
+
+            "casuarina_beach": {
+                title: "Casuarina Beach",
+                geo: "Jaffna District, Northern Province",
+                image: "https://i0.wp.com/thelandofwanderlust.com/wp-content/uploads/2025/10/Casuarina-Beach-Jaffna.jpeg",
+                mapUrl: "https://maps.app.goo.gl/yEnAoYaiVARzPG2Q9",
+                description: "Sprawling across the northern coast of Karainagar island, this breathtaking coastal paradise stands as the most famous and beautiful beach in the Jaffna peninsula. **Casuarina Beach** is uniquely named after the dense fringe of slender Casuarina trees that line its coast instead of traditional coconut palms. The beach is widely loved for its incredibly fine, silvery-white sand and remarkably shallow, calm waters that allow visitors to safely wade out hundreds of meters into the warm, glassy sea, making it an idyllic, sun-drenched sanctuary for families and beach walkers.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "25–28 km northwest of Jaffna town center."
+            },
+
+            "nallur_temple": {
+                title: "Nallur Kandaswamy Temple",
+                geo: "Jaffna District, Northern Province",
+                image: "https://upload.wikimedia.org/wikipedia/commons/6/61/Nallur_Kandasamy_front_entrance.jpg",
+                mapUrl: "https://maps.app.goo.gl/zPWq7cduhvfu4Ate8",
+                description: "Dominating the landscape of Nallur with its towering, brilliantly golden *Gopuram* gateway, this grand Hindu complex stands as the beating cultural and spiritual heart of the Northern Province. Dedicated to the deity Lord Murugan (Kandaswamy), **Nallur Kandaswamy Temple** boasts a historic legacy rooted in the ancient Jaffna Kingdom. The temple is celebrated for its pristine, high-ceilinged corridors, strict religious traditions, and its massive 25-day annual festival, where the thunderous rhythmic energy of drums, flags, and beautifully decorated chariots creates an unforgettable atmosphere of profound devotion.",
+                estimatedCost: "500 - 3,000 per person",
+                transportType: "2–3 km from Jaffna town center"
+            },
+
+            "nagadeepa_vihara": {
+                title: "Nagadeepa Purana Vihara",
+                geo: "Jaffna District, Northern Province",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtUCnYSw-vlTRhW_UrULMM5N9yxQ7zdP7APg&s",
+                mapUrl: "https://maps.app.goo.gl/3n6yFwDfRYA1aCRG8",
+                description: "Situated serenely on the historic island of Nainativu, this deeply revered Buddhist sanctuary marks one of the most sacred pilgrimage sites in Sri Lanka. **Nagadeepa Purana Vihara** is traditionally celebrated as the exact location where Lord Buddha visited during his second journey to the island to settle a royal dispute between two local Naga kings over a gem-studded throne. Accessible via an exhilarating ferry ride across the shallow Palk Strait, the temple features a unique, silver-painted stupa facing the sea, radiating a sense of absolute spiritual peace and ancient heritage.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "35–38 km west of Jaffna"
+            },
+
+            "delft_island": {
+                title: "Delft Island",
+                geo: "Jaffna District, Northern Province",
+                image: "https://www.srilankainstyle.com/storage/app/media/Experiences/A%20visit%20to%20Delft%20Island/A-visit-to-Delft-Island-slider-5.jpg",
+                mapUrl: "https://maps.app.goo.gl/vk7iUqVMqMfMMwqSA",
+                description: "Rising quietly out of the azure waters of the Palk Strait, this remote and ruggedly beautiful landmass (locally known as *Neduntivu*) offers a fascinating journey back through time. **Delft Island** is entirely unique for its stark, sun-bleached landscapes defined by miles of intricate walls handcrafted entirely from chunks of wild coral. Its historical tapestries are deeply tied to Portuguese, Dutch, and British colonial rules, leaving behind an old coral fort, a giant growing baobab tree, and a thriving herd of beautiful wild horses roaming the open plains, left behind by Dutch breeders centuries ago.",
+                estimatedCost: "5,000 - 10,000 per person",
+                transportType: "35 km southwest of Jaffna town center"
+            },
+
+            "keerimalai_springs": {
+                title: "Keerimalai Springs",
+                geo: "Jaffna District, Northern Province",
+                image: "https://jaffnasuthan.com/wp-content/uploads/2024/03/wp-17111004999796634766033885657052.jpg",
+                mapUrl: "https://maps.app.goo.gl/SEwbWqidmdDZbwKD9",
+                description: "Perched beautifully directly beside the crashing waves of the northern ocean, this ancient, rock-carved bathing pool holds immense spiritual and therapeutic importance. **Keerimalai Springs** is a natural fresh-water spring fed by a deep underground water system, meaning its crisp, cool mineral waters are entirely separate from the salty sea just a stone's wall away. Deeply connected to Hindu lore, it is believed that a sage named Nagula Muni was cured of his physical ailments by bathing in these mineral-rich waters. Today, travelers and pilgrims come to take a refreshing dip, enjoying a unique panoramic view of the sea from the safety of the historic stone pool.",
+                estimatedCost: "1,000 - 5,000 per person",
+                transportType: "20–22 km north of Jaffna."
+            },
+
+            "point_pedro": {
+                title: "Point Pedro",
+                geo: "Jaffna District, Northern Province",
+                image: "https://www.sesathatravel.com.au/wp-content/uploads/2025/04/point-pedro-Sri-Lanka.webp",
+                mapUrl: "https://maps.app.goo.gl/Jr6xtgPhXE9hAbez6",
+                description: "Marked by a simple, striking concrete flag monument set against a rugged, wind-swept coastline, this historic town stands as the absolute northernmost geographical tip of Sri Lanka. **Point Pedro** overlooks the vast expanse of the Indian Ocean heading toward the coast of India, offering a serene, reflective end point to island cross-country travels. Visitors can explore the nearby historic lighthouse, walk along a quiet harbor lined with colorful fishing boats, or relax on the chalky sands of Munai beach, enjoying the refreshing ocean breezes that rush across this historic gateway.",
+                estimatedCost: "2,000 - 10,000 per person",
+                transportType: "32–35 km northeast of Jaffna."
+            },
+        };
+
+        const globalReviewsList = [
+            { targetPlace: "ella", author: "Sarath Samarawikkrama", rating: 5, text: "The views from Little Adam's Peak were extraordinary! Highly recommend visiting early in the morning." },
+            { targetPlace: "sigiriya", author: "Sumeera Sampath", rating: 5, text: "Steep climb but worth every single step. The historical engineering up here is mind-blowing!" },
+            { targetPlace: "ella rock", author: "Adikari Sampath", rating: 4, text: "Charming hike. Make sure to pack plenty of water and wear good grip shoes." },
+            { targetPlace: "rangiri", author: "Kasun Perera", rating: 5, text: "The ancient cave murals are incredibly well preserved. Standing inside the quiet, shadowy caverns filled with stone Buddhas is an unforgettable spiritual experience." },
+            { targetPlace: "gangaramaya", author: "Nimali Silva", rating: 4, text: "An amazing, eclectic mix of architecture right in the city center. Don't miss the peaceful Seema Malaka floating assembly hall on Beira Lake." },
+            { targetPlace: "mirissa_beach", author: "Tharindu Fernando", rating: 5, text: "Beautiful golden sands and the perfect spot for catching a spectacular sunset. We even managed to see blue whales during the morning boat tour!" },
+            { targetPlace: "mihintale", author: "Anura Wijesinghe", rating: 5, text: "Climbing up Aradhana Gala during sunset was breathtaking. You can truly feel the deep, peaceful history of Buddhism rooted in the stone steps here." },
+            { targetPlace: "adams_peak", author: "Chathuri Jayawardena", rating: 5, text: "An exhausting midnight climb up thousands of steps, but watching the morning sun cast the perfect triangular shadow over the clouds made every bit of pain worth it." },
+            { targetPlace: "nilaveli_beach", author: "Roshan Fernando", rating: 4, text: "Pure white sands and incredibly clear turquoise water. Highly recommend taking a short boat ride over to Pigeon Island for some fantastic snorkeling." },
+            { targetPlace: "kalpitiya", author: "Dimuthu Bandara", rating: 5, text: "The ultimate destination for kitesurfing! The wind conditions were absolute perfection, and we also caught a massive pod of spinner dolphins playing out at sea." },
+            { targetPlace: "casuarina_beach", author: "Sanduni Karunaratne", rating: 4, text: "Very unique and calm beach with beautiful shallow waters lined by Casuarina trees. It's incredibly safe for a relaxing family swim." }
+        ];
+
+        let currentlySelectedLocation = "ella";
+        const UIStars = document.querySelectorAll('#starInputRow span');
+        const runtimeFormScoreStore = document.getElementById('formScoreStore');
+
+        UIStars.forEach(star => {
+            star.addEventListener('click', function () {
+                const selectedScore = this.getAttribute('data-score');
+                runtimeFormScoreStore.value = selectedScore;
+                UIStars.forEach(s => {
+                    s.classList.toggle('selected', s.getAttribute('data-score') <= selectedScore);
+                });
+            });
+        });
+
+        function renderFilteredReviews(locationKey) {
+            const container = document.getElementById('reviewsContainerUl');
+            container.innerHTML = "";
+            const matched = globalReviewsList.filter(item => item.targetPlace === locationKey);
+
+            if (matched.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); font-style: italic;">No traveler reviews posted for this location yet. Be the first explorer!</p>`;
+                return;
+            }
+
+            matched.forEach(review => {
+                let starString = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+                container.innerHTML += `
+                    <div class="review-item">
+                        <div class="review-header">
+                            <strong style="color: var(--text-main);">${review.author}</strong>
+                            <span class="review-stars">${starString}</span>
+                        </div>
+                        <p class="review-text">"${review.text}"</p>
+                    </div>
+                `;
+            });
+        }
+
+        function submitTravelerReview() {
+            const travelerName = document.getElementById('feedbackAuthorField').value.trim();
+            const reviewDescription = document.getElementById('feedbackTextField').value.trim();
+            const ratingScore = parseInt(runtimeFormScoreStore.value);
+
+            if (!travelerName || !reviewDescription || ratingScore === 0) {
+                alert("Please fill in your explorer name, write a review, and select a star score!");
+                return;
+            }
+
+            globalReviewsList.unshift({ targetPlace: currentlySelectedLocation, author: travelerName, rating: ratingScore, text: reviewDescription });
+            renderFilteredReviews(currentlySelectedLocation);
+
+            document.getElementById('feedbackAuthorField').value = "";
+            document.getElementById('feedbackTextField').value = "";
+            UIStars.forEach(s => s.classList.remove('selected'));
+            runtimeFormScoreStore.value = "0";
+            alert(`Thank you ${travelerName}, your traveler review was posted successfully!`);
+        }
+
+        window.onload = function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const requestedPlace = urlParams.get('place');
+
+            if (requestedPlace && destinationDatabase[requestedPlace]) {
+                currentlySelectedLocation = requestedPlace;
+            }
+
+            const dataRecord = destinationDatabase[currentlySelectedLocation];
+            if (dataRecord) {
+                document.getElementById('dynamicDetailsCardSlot').innerHTML = `
+                    <div class="detail-header-card">
+                        <div class="detail-info-pane">
+                            <h2>${dataRecord.title}</h2>
+                            <div class="meta-geo">
+                                <a href="${dataRecord.mapUrl}" target="_blank" class="map-anchor-link">📍 View Location Map</a>
+                                <span>${dataRecord.geo}</span>
+                            </div>
+                            <p>${dataRecord.description}</p>
+
+                            <div class="travel-budget">
+                            <h3>Estimated Travel Cost</h3>
+                            <div class="budget-details">
+                                <p><strong>💸 Estimated Budget:</strong> LKR ${dataRecord.estimatedCost || 'N/A'}</p>
+                                <p><strong>🚗 Estimated Distance from Badulla (By Bus):</strong> ${dataRecord.transportType || 'N/A'}</p>
+                            </div>
+                          </div>
+
+                        </div>
+                        <div class="detail-image-pane">
+                            <img src="${dataRecord.image}" alt="${dataRecord.title}">
+                        </div>
+                    </div>
+                `;
+                document.getElementById('feedbackTitleTarget').innerText = dataRecord.title;
+                renderFilteredReviews(currentlySelectedLocation);
+            }
+        };
+    </script>
+</body>
+
+</html>
